@@ -14,7 +14,7 @@
 
 안내가 필요하지 않으면 배너 전체를 제거합니다. 체크박스로 표시 여부를 바꿔 보세요.
 
-<div class="demo vp-raw"><ReactDemo name="MastheadConditional" /></div>
+<DemoFrame src="/frame/masthead/conditional" title="설정에 따라 공식 배너 표시" :height="155" />
 
 <<< ./demos/MastheadConditional.tsx
 

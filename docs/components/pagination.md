@@ -28,6 +28,14 @@
 
 [실습에서 확인하기 — 페이지 이동과 재조회 시 초기화](/guide/data-lookup)
 
+### 주소 공유와 뒤로 가기
+
+다른 페이지 번호를 선택하면 주소의 `page` 값이 바뀝니다. 새로고침하거나 뒤로 가기를 눌러 번호가 복원되는지 확인하세요. 범위를 벗어난 값은 1페이지로 표시합니다.
+
+<div class="demo vp-raw"><ReactDemo name="UrlPagination" /></div>
+
+<<< ./demos/UrlPagination.tsx
+
 ## API
 
 ## Pagination

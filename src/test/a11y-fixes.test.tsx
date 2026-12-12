@@ -80,6 +80,29 @@ describe('원본 접근성 문제 수정', () => {
     expect(button).toHaveAttribute('type', 'button')
   })
 
+  test('두 번째 언어 메뉴를 열면 해당 버튼이 자신의 목록을 가리킨다', async () => {
+    const { container } = render(
+      <>
+        {['첫 번째', '두 번째'].map(label => (
+          <LanguageSwitcher key={label}>
+            <LanguageSwitcher.Trigger label={label} />
+            <LanguageSwitcher.Menu>
+              <LanguageSwitcher.OptionList />
+            </LanguageSwitcher.Menu>
+          </LanguageSwitcher>
+        ))}
+      </>
+    )
+    const menus = container.querySelectorAll('[role="listbox"]')
+    const buttons = container.querySelectorAll('button')
+    expect(menus).toHaveLength(2)
+    expect(menus[0].id).not.toBe(menus[1].id)
+    await page.getByRole('button', { name: '두 번째' }).click()
+    expect(document.getElementById(buttons[1].getAttribute('aria-controls')!)).toBe(menus[1])
+    expect(menus[0]).not.toBeVisible()
+    expect(menus[1]).toBeVisible()
+  })
+
   test('LanguageSwitcher: 버튼 이름에 보이는 현재 언어가 들어간다 (원본은 aria-label "Language")', () => {
     render(
       <LanguageSwitcher defaultValue="ko" options={[{ value: 'ko', label: '한국어' }]}>

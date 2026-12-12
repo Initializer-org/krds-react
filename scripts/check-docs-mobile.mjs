@@ -30,6 +30,14 @@ try {
       })
       const { width, viewport } = await page.evaluate(() => ({ width: document.documentElement.scrollWidth, viewport: window.innerWidth }))
       assert(width <= viewport, `가로 스크롤 발생 (${width}px)`)
+      if (slug === 'components/button') {
+        const fonts = await page.evaluate(() => [...document.fonts].filter(font => font.status === 'loaded').map(font => font.family))
+        assert(
+          fonts.some(name => name.includes('KRDS Docs')),
+          '문서 전용 글꼴 로드 실패'
+        )
+        assert(!fonts.some(name => name.includes('Pretendard GOV')), '기본 예제에서 원본 글꼴을 중복으로 불러옴')
+      }
       if (anchor) {
         // 제목의 ID만 확인하면 예제 삽입 뒤 답변이 화면 아래로 밀리는 문제를 잡을 수 없다.
         await page.waitForFunction(
@@ -46,6 +54,28 @@ try {
       failures.push(`${url} ${error.message}`)
     }
   }
+
+  await page.goto(`${origin}/components/language-switcher`)
+  const second = page.locator('main .demo').nth(1)
+  const trigger = second.locator('button[aria-controls]')
+  await trigger.click()
+  assert(
+    await trigger.evaluate(button => {
+      const list = document.getElementById(button.getAttribute('aria-controls'))
+      return list && button.closest('.demo').contains(list) && list.getClientRects().length > 0
+    }),
+    '언어 선택 버튼의 aria-controls가 다른 목록을 가리킵니다.'
+  )
+
+  await page.goto(`${origin}/components/pagination?page=2#implementation`)
+  const demo = page.locator('main .demo').last()
+  await demo.getByText('민원 조회 결과 2 / 5페이지').waitFor()
+  await demo.locator('.page-link').filter({ hasText: '3' }).click()
+  await demo.getByText('민원 조회 결과 3 / 5페이지').waitFor()
+  assert.equal(new URL(page.url()).searchParams.get('page'), '3')
+  await page.goBack()
+  await demo.getByText('민원 조회 결과 2 / 5페이지').waitFor()
+
   assert.equal(failures.length, 0, failures.join('\n'))
   process.stdout.write(`모바일 문서 ${files.length}개 검사 통과\n`)
 } finally {

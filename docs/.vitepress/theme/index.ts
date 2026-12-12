@@ -11,6 +11,7 @@ import FrameworkSwitch from './FrameworkSwitch.vue'
 import NotFound from './NotFound.vue'
 import ReactDemo from './ReactDemo.vue'
 import './fonts.css'
+import './docs-fonts.css'
 import './style.css'
 
 export default {
