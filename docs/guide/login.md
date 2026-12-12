@@ -1,6 +1,6 @@
 ---
 title: 로그인 폼과 오류 처리
-description: 'KRDS React 실습 예제입니다. 로그인 버튼을 여러 번 눌러도 요청을 한 번만 보내려면? 실행 가능한 코드로 확인하세요.'
+description: 'KRDS React 로그인 폼에서 onSubmit과 useState로 중복 제출을 막습니다. pending 상태에 따라 TextInput과 Button을 잠그고 오류를 안내합니다.'
 ---
 
 # 로그인 폼과 오류 처리
