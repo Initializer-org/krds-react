@@ -14,6 +14,10 @@
 
 태그를 지울 때 실제 필터 값도 초기화하고 결과를 다시 조회하세요. [체크박스](/components/checkbox)와 태그가 같은 상태를 참조하면 두 표시가 어긋나지 않습니다.
 
+## React에서 태그 삭제를 잠시 막으려면? {#implementation}
+
+삭제 가능한 `Tag`에 `deleteDisabled={saving}`을 전달합니다. 저장이 끝나면 `onDelete`로 다시 조건을 해제할 수 있게 하세요.
+
 ## API
 
 ## Tag

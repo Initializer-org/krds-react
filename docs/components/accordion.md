@@ -14,6 +14,10 @@
 
 신청 자격처럼 먼저 읽을 항목만 열어 두고 나머지는 제목만 보여 주세요. 보충 설명 하나만 접을 때는 [디스클로저](/components/disclosure)가 간단합니다.
 
+## React에서 여러 답변을 동시에 열려면? {#implementation}
+
+`allowMultiple`을 켜고 `value`에 열린 항목의 문자열 배열을 전달합니다. `onChange`가 반환한 배열 전체를 다음 상태로 저장하세요.
+
 ## API
 
 ## Accordion

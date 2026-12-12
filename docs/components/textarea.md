@@ -14,6 +14,10 @@
 
 작성한 내용은 유지하고 허용 길이와 초과한 글자 수를 알려 주세요. 이름처럼 한 줄이면 충분한 항목은 [입력 필드](/components/input)를 사용합니다.
 
+## React에서 남은 글자 수를 직접 계산하려면? {#implementation}
+
+`value`와 `onChange`로 문자열을 관리하고 `Math.max(0, limit - value.length)`로 남은 길이를 계산합니다. 중복 표시를 피하려면 `showCount={false}`를 사용하세요.
+
 ## API
 
 ## Textarea

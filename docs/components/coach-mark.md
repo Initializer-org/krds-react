@@ -14,6 +14,10 @@
 
 ‘사용법 다시 보기’ 버튼에서 첫 단계로 돌아가도록 연결하세요. 입력 중 자주 확인하는 조건은 해당 필드 옆 [도움말](/components/contextual-help)에도 제공합니다.
 
+## React에서 마지막 단계나 건너뛰기를 처리하려면? {#implementation}
+
+`onNext`에서 마지막 단계인지 확인해 `isVisible`을 끄고 `onSkip`에도 같은 종료 함수를 전달합니다. 다시 시작할 때 `currentStep`을 초기화하세요.
+
 ## API
 
 ## CoachMark

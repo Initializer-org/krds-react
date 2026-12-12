@@ -14,6 +14,10 @@
 
 중단되는 서비스와 시간을 본문 첫머리에 적고 대체 접수 방법은 [링크](/components/link)로 연결합니다. 링크를 열지 않아도 영향 범위를 알 수 있어야 합니다.
 
+## React에서 해결된 공지만 내리려면? {#implementation}
+
+공지 데이터에서 해결된 항목을 `filter`로 제외한 뒤 새 배열을 `alerts`에 전달합니다. 남은 항목이 없으면 `CriticalAlert`를 렌더링하지 않습니다.
+
 ## API
 
 ## CriticalAlert

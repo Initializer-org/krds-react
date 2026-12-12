@@ -16,6 +16,12 @@
 
 [민원 신청서에서 본인확인 수단 선택과 입력 검증 연결하기](/guide/application)
 
+## React에서 입력을 지운 뒤 오류를 표시하려면? {#implementation}
+
+`value={name}`과 `onChange={setName}`을 연결하고 제출 후 `name.trim()`이 비어 있으면 `error`에 수정 안내를 전달합니다.
+
+[실습에서 확인하기 — 로그인 상태와 오류 처리](/guide/login)
+
 ## API
 
 ## TextInput

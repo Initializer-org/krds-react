@@ -84,12 +84,25 @@ export default defineLoader({
       match => match[1]
     )
     const missing = [...new Set(exported)].filter(name => !apis[name])
-    return {
+    const result = {
       ...propsFromTypes(
         missing,
         files.filter(file => file.endsWith('.types.ts'))
       ),
       ...apis
     }
+    // 별칭으로 표시된 문자열 유니온도 HTML과 AI 문서에서 허용값을 확인할 수 있게 한다.
+    const choices = new Map<string, string>()
+    for (const file of files.filter(file => file.endsWith('.types.ts'))) {
+      const source = ts.createSourceFile(file, readFileSync(file, 'utf8'), ts.ScriptTarget.Latest)
+      for (const statement of source.statements) {
+        if (!ts.isTypeAliasDeclaration(statement) || !ts.isUnionTypeNode(statement.type)) continue
+        if (statement.type.types.every(ts.isLiteralTypeNode)) choices.set(statement.name.text, statement.type.getText(source))
+      }
+    }
+    for (const api of Object.values(result)) {
+      for (const prop of api.props) prop.type = choices.get(prop.type) ?? prop.type
+    }
+    return result
   }
 })

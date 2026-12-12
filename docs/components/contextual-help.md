@@ -14,6 +14,10 @@
 
 필수 형식과 제한은 [입력 필드](/components/input) 근처에 항상 보여 주세요. 용어의 뜻이나 제출 기관을 찾는 방법처럼 필요한 사람만 읽을 내용은 도움말에 넣습니다.
 
+## React에서 하나의 도움말만 열어 두려면? {#implementation}
+
+열린 필드의 ID를 상태로 두고 각각 `open={active === id}`를 전달합니다. `onOpenChange`가 참이면 해당 ID를, 거짓이면 빈 값을 저장합니다.
+
 ## API
 
 ## ContextualHelp

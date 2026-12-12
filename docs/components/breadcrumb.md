@@ -14,6 +14,10 @@
 
 마지막에는 현재 페이지 이름을 두고 상위 경로만 이동할 수 있게 합니다. 같은 페이지의 소제목으로 이동하려면 [본문 내 탐색](/components/in-page-navigation)을 사용합니다.
 
+## React에서 탐색 영역이 여러 개라면 어떻게 구분하나요? {#implementation}
+
+`Breadcrumb`의 `ariaLabel`에 ‘현재 위치’처럼 용도가 드러나는 이름을 지정합니다. `items`의 각 `text`에는 해당 메뉴 이름을 씁니다.
+
 ## API
 
 ## Breadcrumb

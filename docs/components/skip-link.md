@@ -14,6 +14,10 @@
 
 대상 ID가 실제 본문에 한 번만 있는지 확인하세요. 링크를 [헤더](/components/header) 앞에 두고 Tab과 Enter 키로 실행한 뒤 다음 초점이 본문에 오는지 점검합니다.
 
+## React에서 targetId에 어떤 값을 전달하나요? {#implementation}
+
+본문이 `<main id="content">`라면 `<SkipLink targetId="content">본문으로</SkipLink>`를 사용합니다. 대상은 라우트가 바뀌어도 존재해야 합니다.
+
 ## API
 
 ## SkipLink

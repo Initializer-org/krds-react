@@ -2,10 +2,12 @@ import { default as React } from 'react'
 import { BadgeProps } from '../Badge'
 export interface StructuredListProps {
   children: React.ReactNode
+  /** 목록에 추가할 CSS 클래스 */
   className?: string
 }
 export interface StructuredListItemProps {
   children: React.ReactNode
+  /** 목록 항목에 추가할 CSS 클래스 */
   className?: string
 }
 export interface StructuredListHeaderProps {

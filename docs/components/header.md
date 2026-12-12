@@ -14,6 +14,10 @@
 
 공통 헤더 앞에 [건너뛰기 링크](/components/skip-link)를 두면 키보드로 바로 본문에 갈 수 있습니다. 이동 대상은 각 페이지에 하나만 둡니다.
 
+## React에서 메뉴가 다른 헤더 영역에 붙으면 무엇을 확인하나요? {#implementation}
+
+`desktopMenuPortalId`와 `mobileMenuPortalId`가 서로 다른 대상 ID를 가리키는지 확인합니다. 같은 페이지에 헤더가 여러 개면 모바일 트리거 ID도 중복되지 않게 합니다.
+
 ## API
 
 ## Header

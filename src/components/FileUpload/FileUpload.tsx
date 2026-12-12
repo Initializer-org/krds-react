@@ -71,7 +71,7 @@ const FileUpload = forwardRef<HTMLDivElement, FileUploadProps>(
         if (file.size > maxFileSize) {
           return {
             isValid: false,
-            errorMessage: `등록 가능한 파일 용량을 초과하였습니다.\n${formatFileSize(maxFileSize)} 미만의 파일만 등록할 수 있습니다.`
+            errorMessage: `등록 가능한 파일 용량을 초과하였습니다.\n${formatFileSize(maxFileSize)} 이하의 파일만 등록할 수 있습니다.`
           }
         }
 

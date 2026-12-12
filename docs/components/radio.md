@@ -22,6 +22,12 @@
 
 [민원 신청서에서 본인확인 수단 선택과 입력 검증 연결하기](/guide/application)
 
+## React에서 인증 수단을 바꾸면 이전 확인 결과도 지우려면? {#implementation}
+
+`RadioGroup`의 `onChange`에서 선택한 문자열을 저장하고 이전 결과를 초기화합니다. 새 값은 `value`에 전달하세요.
+
+[실습에서 확인하기 — 로그인 상태와 오류 처리](/guide/login)
+
 ## API
 
 ## Radio

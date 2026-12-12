@@ -14,6 +14,10 @@
 
 파일이나 페이지의 주소가 있다면 링크를 사용하고 목적지를 문구에 포함합니다. 저장 요청이나 대화 상자 열기처럼 현재 화면에서 실행할 동작에는 [버튼](/components/button)을 사용합니다.
 
+## React에서 새 창 아이콘까지 함께 표시하려면? {#implementation}
+
+`<Link external href={url}>기관 홈페이지</Link>`처럼 작성합니다. `external`은 새 창 대상과 `rel`, 기본 아이콘을 함께 설정합니다.
+
 ## API
 
 ## Link

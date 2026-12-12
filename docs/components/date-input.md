@@ -20,6 +20,10 @@
 
 두 값이 유효한 날짜인지 먼저 확인한 뒤 순서를 비교하세요. 역순이면 입력한 값을 남겨 두고 [입력 필드](/components/input) 아래에 ‘종료일을 시작일 이후로 선택하세요’라고 안내합니다.
 
+## React에서 달력 열림 상태와 날짜를 따로 관리하려면? {#implementation}
+
+날짜는 `value`와 `onChange`에, 달력 표시 여부는 `isCalendarOpen`과 `onCalendarOpenChange`에 연결합니다. 달력을 닫을 때 입력한 날짜를 지우지 않습니다.
+
 ## API
 
 ## DateInput
