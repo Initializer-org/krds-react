@@ -19,6 +19,8 @@ description: 'KRDS React에서 신청인 이름을 검증하고 휴대폰 인증
 
 ## React 예제 코드
 
+Next.js App Router에서 이 예제를 직접 가져올 때는 파일 첫 줄에 `'use client'`를 추가하세요.
+
 <<< ../components/demos/Application.tsx
 
 ## 수단을 고르면 본인확인이 끝나나요?

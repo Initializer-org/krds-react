@@ -1,5 +1,3 @@
-'use client'
-
 import { useState } from 'react'
 import { Button, Radio, RadioGroup, TextInput } from '@krds.ui/react'
 
