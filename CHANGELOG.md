@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.1.4](https://github.com/Initializer-org/krds-react/compare/@krds.ui/react-v0.1.3...@krds.ui/react-v0.1.4) (2026-12-12)
+
+
+### Chores
+
+* **deps-dev:** React 개발 의존성 9개 업데이트 통합 ([#37](https://github.com/Initializer-org/krds-react/issues/37)) ([66081be](https://github.com/Initializer-org/krds-react/commit/66081bea089ae6ab52e52f4e655290523dbeab48))
+
+
+### Documentation
+
+* React 문서 검색과 API 링크, AI 예제 및 브레드크럼 안내 개선 ([#36](https://github.com/Initializer-org/krds-react/issues/36)) ([7b010c5](https://github.com/Initializer-org/krds-react/commit/7b010c5f312b30f654b381cc291b423690ef3cd4))
+* React 문서의 프레임워크 전환과 가이드 답변 링크 개선 ([#34](https://github.com/Initializer-org/krds-react/issues/34)) ([3e10a19](https://github.com/Initializer-org/krds-react/commit/3e10a19ff529e62d61c43e8b75a5016229ff21e8))
+* React 플레이그라운드의 날짜 선택, 초점 이동과 도움말 화면 통일 ([a446ee2](https://github.com/Initializer-org/krds-react/commit/a446ee29cc65ec90d99f5ff0113e63715849546b))
+
 ## [0.1.3](https://github.com/Initializer-org/krds-react/compare/@krds.ui/react-v0.1.2...@krds.ui/react-v0.1.3) (2026-12-12)
 
 
