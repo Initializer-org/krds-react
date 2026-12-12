@@ -86,7 +86,7 @@
     "@vitejs/plugin-react": "^6.3.0",
     "@vitest/browser-playwright": "^4.1.12",
     "axe-core": "~4.14.0",
-    "oxfmt": "^0.78.0",
+    "oxfmt": "^0.82.0",
     "oxlint": "^1.93.0",
     "parse5": "8.0.1",
     "playwright": "^1.65.1",
