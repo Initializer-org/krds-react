@@ -26,7 +26,7 @@
 
 검색 매개변수에서 읽은 번호를 `currentPage`에 전달하고 `onChange`에서 URL을 갱신합니다. 뒤로 가기에도 맞춰야 한다면 `defaultPage`만으로 초기화하지 마세요.
 
-[실습에서 확인하기 — 데이터 조회와 재시도](/guide/data-lookup)
+[실습에서 확인하기 — 페이지 이동과 재조회 시 초기화](/guide/data-lookup)
 
 ## API
 

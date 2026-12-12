@@ -152,6 +152,32 @@ assert.deepEqual([...sitemap].sort(), indexed.sort(), 'sitemap과 색인 대상 
 for (const file of globSync('assets/**/*.css', { cwd: dist })) {
   assert(!read(file).includes('@krds-assets/'), `${file}: 문서 아이콘 경로가 빌드 결과에 남음`)
 }
+const componentArticle = slug => aiFull.split(`원문: ${siteUrl}/components/${slug}\n`)[1]?.split('\n\n---\n\n')[0]
+function checkDefault(slug, name, value) {
+  const html = read(`components/${slug}.html`)
+  const row = html
+    .split(`<code>${name}</code>`)
+    .slice(1)
+    .some(part => part.split('</tr>')[0].includes(`<td><code>${value}</code></td>`))
+  const line = componentArticle(slug)
+    ?.split('\n')
+    .find(text => text.startsWith(`| ${name} | `))
+  assert(row && line?.includes(` | ${value} | `), `${slug}: ${name} 기본값 ${value} 누락`)
+}
+for (const file of files.filter(file => file.startsWith('components/') && file !== 'components/index.html')) {
+  const html = decode(read(file))
+  const article = componentArticle(file.slice('components/'.length, -'.html'.length))
+  assert(article, `${file}: AI 문서 본문 누락`)
+  for (const [, name] of html.matchAll(/<td><code>([A-Z]\w+)\[\]<\/code><\/td>/g)) {
+    const declared = text => text.includes(`interface ${name} `) || text.includes(`type ${name} =`)
+    assert(declared(html) && declared(article), `${file}: 목록 항목 ${name} 선언 누락`)
+  }
+  const overview = html.split('id="doc-panel-api"')[0]
+  assert((overview.match(/<pre\b/g) ?? []).length >= 2, `${file}: 기본 예제와 응용 예제가 필요합니다`)
+}
+checkDefault('button', 'variant', 'primary')
+assert(componentArticle('link')?.includes("'unstyled'"), 'Link variant 허용값 누락')
+
 const button = read('components/button.html')
 assert(/id="doc-panel-api"/.test(button) && /<table\b/.test(button), 'API 표가 정적 HTML에 없음')
 const faq = read('guide/faq.html')

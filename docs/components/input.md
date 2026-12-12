@@ -10,6 +10,14 @@
 
 <<< ./demos/TextInput.tsx
 
+## 공백을 제외한 필수 입력 검사 {#example}
+
+이름을 비워 두거나 공백만 입력하고 확인을 누르면 수정 방법을 알려 줍니다. 입력을 시작하면 이전 검사 결과를 지웁니다.
+
+<div class="demo vp-raw"><ReactDemo name="InputValidation" /></div>
+
+<<< ./demos/InputValidation.tsx
+
 ## 입력 예시를 레이블 대신 써도 되나요? {#usage-tip}
 
 예시 문구는 입력을 시작하면 사라지므로 필드 이름은 계속 보이게 합니다. 줄바꿈이 필요한 문의 내용은 [텍스트 영역](/components/textarea)에 받습니다.

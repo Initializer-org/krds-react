@@ -10,6 +10,14 @@
 
 <<< ./demos/StepIndicator.tsx
 
+## 이전 단계와 다음 단계로 이동 {#example}
+
+이동 가능한 범위를 단계 배열로 계산하고 각 끝에서 해당 방향 버튼을 비활성화합니다.
+
+<div class="demo vp-raw"><ReactDemo name="StepIndicatorControlled" /></div>
+
+<<< ./demos/StepIndicatorControlled.tsx
+
 ## 입력 오류가 있어도 다음 단계로 옮겨야 하나요? {#usage-tip}
 
 현재 단계에서 오류를 고칠 수 있게 하고 검증에 성공한 뒤에만 진행 위치를 바꾸세요. 처리 중에는 [스피너](/components/spinner)로 대기 상태를 알려 줍니다.

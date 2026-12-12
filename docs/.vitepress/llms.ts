@@ -90,13 +90,14 @@ export const writeAiFiles = async (srcDir: string, outDir: string, siteUrl: stri
 
 const cell = (text = '') => text.replace(/\|/g, '\\|').replace(/\s*\n\s*/g, ' ') || '-'
 
-const apiTables = ({ props }: ComponentApi) =>
+const apiTables = ({ props, types }: ComponentApi) =>
   [
     '### Props',
     '',
     '| 이름 | 타입 | 기본값 | 설명 |',
     '| --- | --- | --- | --- |',
-    ...props.map(p => `| ${p.name}${p.required ? ' (필수)' : ''} | ${cell(p.type)} | ${cell(p.default)} | ${cell(p.description)} |`)
+    ...props.map(p => `| ${p.name}${p.required ? ' (필수)' : ''} | ${cell(p.type)} | ${cell(p.default)} | ${cell(p.description)} |`),
+    ...(types ? ['', '### 관련 타입', '', '```ts', types, '```'] : [])
   ].join('\n')
 
 /** 문서 마크다운을 AI가 읽을 평문 마크다운으로: 스크립트·예제 띄우기 태그를 빼고, 예제 파일과 API 표를 펼친다 */

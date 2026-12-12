@@ -10,6 +10,14 @@
 
 <<< ./demos/Masthead.tsx
 
+## 설정에 따라 배너 표시 {#example}
+
+안내가 필요하지 않으면 배너 전체를 제거합니다. 체크박스로 표시 여부를 바꿔 보세요.
+
+<div class="demo vp-raw"><ReactDemo name="MastheadConditional" /></div>
+
+<<< ./demos/MastheadConditional.tsx
+
 ## 공식 배너에 기관별 안내를 넣어도 되나요? {#usage-tip}
 
 공식 배너는 정부 서비스임을 알리는 용도로 사용합니다. 실제 운영 주체는 [운영기관 식별자](/components/identifier)에 별도로 표시하고 예제 문구는 해당하는 서비스에만 적용하세요.

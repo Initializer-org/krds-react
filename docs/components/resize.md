@@ -10,6 +10,14 @@
 
 <<< ./demos/Resize.tsx
 
+## 화면 크기 설정 동기화 {#example}
+
+드롭다운에서 배율을 바꾸면 선택한 크기가 아래에 표시됩니다. 메뉴 안의 초기화를 눌러 보통 크기로 되돌려 보세요.
+
+<DemoFrame src="/frame/resize/example" title="화면 크기 설정 동기화" :height="480" />
+
+<<< ./demos/ResizeControlled.tsx
+
 ## 화면을 확대했을 때 무엇을 확인해야 하나요? {#usage-tip}
 
 최대 크기에서 [헤더](/components/header)의 메뉴가 잘리거나 하단 버튼이 본문을 가리지 않는지 확인합니다. 키보드로 기본 크기 복원도 가능해야 합니다.

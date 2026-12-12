@@ -10,6 +10,14 @@
 
 <<< ./demos/Disclosure.tsx
 
+## 외부 버튼으로 준비물 안내 열기 {#example}
+
+접힌 안내를 외부 버튼으로도 열 수 있습니다. 안내에서 직접 접으면 외부 버튼이 다시 활성화됩니다.
+
+<div class="demo vp-raw"><ReactDemo name="DisclosureControlled" /></div>
+
+<<< ./demos/DisclosureControlled.tsx
+
 ## 접힌 영역 안에 필수 정보를 넣어도 되나요? {#usage-tip}
 
 접수 기한과 필수 서류는 항상 표시하고 예외 사례만 접어 두세요. 여러 질문을 한 목록으로 묶으려면 [아코디언](/components/accordion)을 사용합니다.

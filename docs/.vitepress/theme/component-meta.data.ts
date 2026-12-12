@@ -5,9 +5,23 @@ import ts from 'typescript'
 import { defineLoader } from 'vitepress'
 
 export interface ComponentApi {
+  types?: string
   props: { name: string; type: string; default?: string; required: boolean; description: string }[]
   events: { name: string; type: string; description: string }[]
   slots: { name: string; description: string }[]
+}
+
+/** Props와 이벤트에서 참조하는 데이터 구조와 그 안의 하위 타입을 한 번씩 표시한다. */
+function dataTypes(types: string[], declarations: Map<string, string>) {
+  const names = new Set<string>()
+  function collect(text: string) {
+    for (const name of text.match(/\b[A-Z]\w*\b/g) ?? []) {
+      if (declarations.has(name)) names.add(name)
+    }
+  }
+  types.forEach(collect)
+  for (const name of names) collect(declarations.get(name)!)
+  return [...names].map(name => declarations.get(name)).join('\n\n')
 }
 
 declare const data: Record<string, ComponentApi>
@@ -93,15 +107,22 @@ export default defineLoader({
     }
     // 별칭으로 표시된 문자열 유니온도 HTML과 AI 문서에서 허용값을 확인할 수 있게 한다.
     const choices = new Map<string, string>()
+    const declarations = new Map<string, string>()
     for (const file of files.filter(file => file.endsWith('.types.ts'))) {
       const source = ts.createSourceFile(file, readFileSync(file, 'utf8'), ts.ScriptTarget.Latest)
       for (const statement of source.statements) {
+        if (!ts.isTypeAliasDeclaration(statement) && !ts.isInterfaceDeclaration(statement)) continue
+        declarations.set(statement.name.text, statement.getFullText(source).trim())
         if (!ts.isTypeAliasDeclaration(statement) || !ts.isUnionTypeNode(statement.type)) continue
         if (statement.type.types.every(ts.isLiteralTypeNode)) choices.set(statement.name.text, statement.type.getText(source))
       }
     }
     for (const api of Object.values(result)) {
       for (const prop of api.props) prop.type = choices.get(prop.type) ?? prop.type
+      api.types = dataTypes(
+        api.props.map(prop => prop.type),
+        declarations
+      )
     }
     return result
   }

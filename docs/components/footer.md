@@ -10,6 +10,14 @@
 
 <<< ./demos/Footer.tsx
 
+## 운영 기관과 문의처 분리 {#example}
+
+하단에는 상담 시간을 표시하고 별도의 `Identifier`에 운영 기관을 한 번만 표시합니다.
+
+<DemoFrame src="/frame/footer/example" title="운영 기관과 문의처 분리" :height="420" :width="1024" />
+
+<<< ./demos/FooterContact.tsx
+
 ## 운영 기관과 문의처는 어디에 표시하나요? {#usage-tip}
 
 하단에 기관명, 주소, 실제 연락 가능한 전화번호를 함께 적습니다. 사이트 운영 주체를 짧게 강조하려면 [운영기관 식별자](/components/identifier)를 함께 사용하세요.

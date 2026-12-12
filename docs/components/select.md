@@ -26,7 +26,7 @@
 
 상위 `Select`의 `onChange`에서 지역 코드를 저장하고 하위 `value`를 비웁니다. 새 지역에 맞는 `options`를 받은 뒤 선택을 허용하세요.
 
-[실습에서 확인하기 — 다단계 신청서와 입력값 유지](/guide/multi-step)
+[실습에서 확인하기 — 수령 방법 선택과 값 유지](/guide/multi-step)
 
 ## API
 

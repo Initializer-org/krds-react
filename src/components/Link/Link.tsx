@@ -4,7 +4,7 @@ import { LinkProps } from './Link.types'
 
 /**
  * KRDS Link 컴포넌트
- * @param variant 링크 스타일 타입 ('default' | 'basic')
+ * @param variant 링크 스타일. basic은 기본형 클래스를 추가하며 unstyled와 default는 이 클래스를 쓰지 않습니다
  * @param underline 밑줄 표시 여부 ('always' | 'hover' | 'none')
  * @param preserveColorOnHover hover 시 컬러 유지 여부
  * @param icon 외부 링크 아이콘 또는 커스텀 아이콘

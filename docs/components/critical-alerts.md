@@ -10,6 +10,14 @@
 
 <<< ./demos/CriticalAlert.tsx
 
+## 점검이 끝난 공지 제외 {#example}
+
+점검 완료 처리를 누를 때마다 해당 공지를 제외합니다. 마지막 공지가 사라지면 정상 운영 안내를 표시합니다.
+
+<div class="demo vp-raw"><ReactDemo name="CriticalAlertsResolved" /></div>
+
+<<< ./demos/CriticalAlertsResolved.tsx
+
 ## 점검 공지에는 어떤 내용을 먼저 쓰나요? {#usage-tip}
 
 중단되는 서비스와 시간을 본문 첫머리에 적고 대체 접수 방법은 [링크](/components/link)로 연결합니다. 링크를 열지 않아도 영향 범위를 알 수 있어야 합니다.

@@ -10,6 +10,14 @@
 
 <<< ./demos/Breadcrumb.tsx
 
+## 현재 위치와 상위 경로 구분 {#example}
+
+탐색 영역의 용도를 알리고 마지막 경로는 다시 이동할 수 없게 설정합니다.
+
+<div class="demo vp-raw"><ReactDemo name="BreadcrumbCurrent" /></div>
+
+<<< ./demos/BreadcrumbCurrent.tsx
+
 ## 현재 페이지도 링크로 만들어야 하나요? {#usage-tip}
 
 마지막에는 현재 페이지 이름을 두고 상위 경로만 이동할 수 있게 합니다. 같은 페이지의 소제목으로 이동하려면 [본문 내 탐색](/components/in-page-navigation)을 사용합니다.

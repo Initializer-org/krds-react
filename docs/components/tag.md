@@ -10,6 +10,14 @@
 
 <<< ./demos/Tag.tsx
 
+## 검색 조건을 저장하는 동안 삭제 잠금 {#example}
+
+저장 중에는 조건을 바꿀 수 없습니다. 예제에서는 1초 뒤에 저장이 끝나고 삭제 버튼이 다시 활성화됩니다.
+
+<div class="demo vp-raw"><ReactDemo name="TagSaving" /></div>
+
+<<< ./demos/TagSaving.tsx
+
 ## 검색 조건 태그를 지워도 결과가 그대로라면 무엇을 확인하나요? {#usage-tip}
 
 태그를 지울 때 실제 필터 값도 초기화하고 결과를 다시 조회하세요. [체크박스](/components/checkbox)와 태그가 같은 상태를 참조하면 두 표시가 어긋나지 않습니다.

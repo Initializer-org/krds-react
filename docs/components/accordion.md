@@ -10,6 +10,14 @@
 
 <<< ./demos/Accordion.tsx
 
+## 여러 답변 펼치고 한 번에 접기 {#example}
+
+열린 질문을 배열로 관리합니다. 두 질문을 모두 열고 전체 접기를 누르면 배열이 비워집니다.
+
+<div class="demo vp-raw"><ReactDemo name="AccordionMultiple" /></div>
+
+<<< ./demos/AccordionMultiple.tsx
+
 ## 자주 묻는 질문을 처음부터 펼쳐 둬도 되나요? {#usage-tip}
 
 신청 자격처럼 먼저 읽을 항목만 열어 두고 나머지는 제목만 보여 주세요. 보충 설명 하나만 접을 때는 [디스클로저](/components/disclosure)가 간단합니다.

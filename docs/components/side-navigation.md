@@ -10,6 +10,14 @@
 
 <<< ./demos/SideNavigation.tsx
 
+## 경로에 맞춰 현재 메뉴 표시 {#example}
+
+라우터가 전달한 경로와 링크가 일치하면 선택 스타일과 `aria-current`를 함께 설정합니다. 예제의 현재 경로는 로그인 안내입니다.
+
+<div class="demo vp-raw"><ReactDemo name="SideNavigationCurrent" /></div>
+
+<<< ./demos/SideNavigationCurrent.tsx
+
 ## 현재 메뉴와 상위 메뉴를 어떻게 구분하나요? {#usage-tip}
 
 현재 경로에 해당하는 항목만 선택 상태로 표시하고 상위 그룹은 펼쳐 둡니다. 사이트 전체에서의 위치는 [브레드크럼](/components/breadcrumb)으로 보여 주세요.

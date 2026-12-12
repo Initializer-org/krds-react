@@ -10,6 +10,14 @@
 
 <<< ./demos/CoachMark.tsx
 
+## 안내 종료와 재시작 {#example}
+
+마지막 단계에서 다음을 누르거나 도중에 그만보기를 누르면 안내가 닫힙니다. 다시 열 때는 첫 단계부터 시작합니다.
+
+<div class="demo vp-raw"><ReactDemo name="CoachMarkTour" /></div>
+
+<<< ./demos/CoachMarkTour.tsx
+
 ## 안내가 끝난 뒤 같은 설명을 다시 보려면 어떻게 하나요? {#usage-tip}
 
 ‘사용법 다시 보기’ 버튼에서 첫 단계로 돌아가도록 연결하세요. 입력 중 자주 확인하는 조건은 해당 필드 옆 [도움말](/components/contextual-help)에도 제공합니다.

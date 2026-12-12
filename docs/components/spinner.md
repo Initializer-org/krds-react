@@ -10,6 +10,14 @@
 
 <<< ./demos/Spinner.tsx
 
+## 조회 실패 후 다시 시도하기 {#example}
+
+첫 조회에서는 실패를, 재시도에서는 성공을 재현합니다. 요청이 끝나면 스피너를 제거하고 상태 영역에 결과를 알립니다.
+
+<div class="demo vp-raw"><ReactDemo name="SpinnerRetry" /></div>
+
+<<< ./demos/SpinnerRetry.tsx
+
 ## 조회 중과 결과 없음을 어떻게 구분하나요? {#usage-tip}
 
 요청이 진행되는 동안만 스피너를 보여 줍니다. 응답이 비었다면 [표](/components/table) 영역에 ‘검색 결과가 없습니다’를, 요청이 실패했다면 재시도 방법을 표시하세요.

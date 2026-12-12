@@ -24,7 +24,7 @@
 
 `checked={agreed}`와 `onChange={e => setAgreed(e.target.checked)}`를 함께 전달합니다. `value`는 제출 값이고 선택 상태는 `checked`입니다.
 
-[실습에서 확인하기 — 다단계 신청서와 입력값 유지](/guide/multi-step)
+[실습에서 확인하기 — 필수 동의 검사와 이전 단계 복귀](/guide/multi-step)
 
 ## API
 
