@@ -89,3 +89,5 @@ krds-react CSS는 글꼴로 Pretendard GOV를 지정하지만 글꼴 파일은 �
 공식 krds-react에서 고친 접근성·호환성 문제와 추가 export는 [개선 사항](/#improvements)에 정리했습니다.
 
 설치 패키지 선택, Next.js 이벤트 처리, 접근성 검증 범위는 [자주 묻는 질문](/guide/faq)에서 확인할 수 있습니다.
+
+[민원 신청서 만들기](/guide/application)에서 입력 검증과 본인확인 수단 선택을 실습하고, [AI로 개발하기](/guide/ai)에서 예제와 API가 포함된 문서를 확인하세요.

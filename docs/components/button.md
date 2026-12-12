@@ -1,12 +1,20 @@
 # 버튼 Button
 
-버튼은 어떤 기능이나 동작을 실행하거나 기능을 사용하기 위한 상태로 변경하는 요소이다. 사용자가 서비스를 이용하는 과정에서 어떤 행동이 중요한지에 따라 관련된 버튼이 다양한 스타일로 표현된다.
+`Button`은 `variant`로 강조 수준을 정하고 `onClick`으로 저장이나 대화 상자 열기 같은 동작을 실행합니다.
 
 ## 기본
+
+신청 화면의 최종 행동에 `variant="primary"`를 지정하고 버튼 안에 ‘신청하기’처럼 결과를 알 수 있는 문구를 넣습니다.
 
 <div class="demo vp-raw"><ReactDemo name="Button" /></div>
 
 <<< ./demos/Button.tsx
+
+## 폼에서 취소를 눌렀는데 왜 제출되나요? {#usage-tip}
+
+폼 안에서 제출 외의 동작에는 `type="button"`을 명시하고 제출용 버튼에는 `type="submit"`을 지정하세요. 다른 페이지로 이동할 때는 [링크](/components/link)를 사용합니다.
+
+[민원 신청서에서 본인확인 수단 선택과 입력 검증 연결하기](/guide/application)
 
 ## API
 

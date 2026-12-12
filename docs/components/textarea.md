@@ -1,12 +1,18 @@
 # 텍스트 영역 Textarea
 
-텍스트 영역은 사용자가 키보드로 글자, 숫자, 기호 등이 조합된 여러 줄의 텍스트를 입력하는 경우에 사용하는 요소이다.
+`Textarea`에 `label`로 문의 항목을 지정하고 `value`와 `onChange`로 여러 줄의 작성 내용을 관리합니다.
 
 ## 기본
+
+`showCount`로 글자 수를 보여 주고 `countTotal`로 기준 길이를 지정합니다. 제출 전에는 서비스의 실제 길이 제한도 검사합니다.
 
 <div class="demo vp-raw"><ReactDemo name="Textarea" /></div>
 
 <<< ./demos/Textarea.tsx
+
+## 글자 수 제한을 넘겼을 때 입력한 내용을 지워야 하나요? {#usage-tip}
+
+작성한 내용은 유지하고 허용 길이와 초과한 글자 수를 알려 주세요. 이름처럼 한 줄이면 충분한 항목은 [입력 필드](/components/input)를 사용합니다.
 
 ## API
 

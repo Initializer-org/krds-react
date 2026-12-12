@@ -1,8 +1,10 @@
 # 패널 Panel
 
-패널은 본문 콘텐츠의 섹션이나 일부 요소에 대한 개념/용어 설명, 옵션의 구성, 이용 방법 등과 관련된 정보나 도움말, 따라하기 콘텐츠를 제공하는 사이드 패널이다.
+`HelpPanel`은 작성 중 참고할 설명을, `TutorialPanel`은 순서대로 따라 할 절차를 보여 줍니다.
 
 ## 도움 패널
+
+`HelpPanelContent`에 `srOnlyTitle`로 이름을 붙이고 항목별로 `HelpSection`을 배치합니다. 처음부터 펼쳐 두려면 `defaultOpen`을 지정합니다.
 
 <DemoFrame src="/frame/panel/help" title="도움 패널 예제" :height="560" :width="1024" />
 
@@ -13,6 +15,10 @@
 <DemoFrame src="/frame/panel/tutorial" title="따라하기 패널 예제" :height="560" :width="1024" />
 
 <<< ./demos/TutorialPanel.tsx
+
+## 도움말을 보면서 계속 작성하려면 어떤 방식을 쓰나요? {#usage-tip}
+
+단계를 따라가며 참고할 설명은 패널에 둡니다. 사용자가 확인 후에만 다음 작업으로 넘어가야 한다면 [모달](/components/modal)을 선택합니다.
 
 ## API
 
