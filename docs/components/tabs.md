@@ -10,6 +10,14 @@
 
 <<< ./demos/Tab.tsx
 
+## 외부 버튼에서 특정 탭 열기 {#example}
+
+버튼과 탭 목록이 같은 선택 값을 변경합니다. 준비 서류를 확인한 뒤 탭 목록에서 다시 신청 방법으로 돌아갈 수 있습니다.
+
+<div class="demo vp-raw"><ReactDemo name="TabControlled" /></div>
+
+<<< ./demos/TabControlled.tsx
+
 ## 탭을 선택했는데 내용이 비어 있는 이유는 무엇인가요? {#usage-tip}
 
 선택한 탭에 대응하는 패널이 실제로 렌더링되는지, 식별자가 정확히 일치하는지 확인하세요. 여러 내용을 동시에 펼쳐 보려면 [아코디언](/components/accordion)을 사용합니다.

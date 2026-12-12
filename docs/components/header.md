@@ -10,6 +10,14 @@
 
 <<< ./demos/Header.tsx
 
+## 화면별 메뉴 위치 지정 {#example}
+
+모바일 메뉴는 헤더 자체에, 데스크톱 메뉴와 모바일 열기 버튼은 각각 다른 컨테이너에 연결합니다.
+
+<DemoFrame src="/frame/header/example" title="화면별 메뉴 위치 지정" :height="480" :width="1024" />
+
+<<< ./demos/HeaderPortals.tsx
+
 ## 모든 화면에서 긴 메뉴를 거쳐야 하나요? {#usage-tip}
 
 공통 헤더 앞에 [건너뛰기 링크](/components/skip-link)를 두면 키보드로 바로 본문에 갈 수 있습니다. 이동 대상은 각 페이지에 하나만 둡니다.

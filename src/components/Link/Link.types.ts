@@ -3,7 +3,7 @@ export type LinkVariant = 'default' | 'basic' | 'unstyled'
 export type LinkUnderline = 'always' | 'hover' | 'none'
 export type LinkSize = 'xsmall' | 'small' | 'medium' | 'large' | 'xlarge'
 export interface LinkProps extends Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'size'> {
-  /** 링크 스타일 타입 ('default' | 'basic') */
+  /** 링크 스타일. basic은 기본형 클래스를 추가하며 unstyled와 default는 이 클래스를 쓰지 않습니다 */
   variant?: LinkVariant
   /** 밑줄 표시 여부 ('always' | 'hover' | 'none') */
   underline?: LinkUnderline

@@ -10,6 +10,14 @@
 
 <<< ./demos/ContextualHelp.tsx
 
+## 한 번에 한 가지 도움말 열기 {#example}
+
+열린 도움말의 키 하나만 저장합니다. 다른 필드의 도움말을 열면 이전 설명은 닫힙니다.
+
+<div class="demo vp-raw"><ReactDemo name="ContextualHelpFields" /></div>
+
+<<< ./demos/ContextualHelpFields.tsx
+
 ## 입력 조건은 도움말 안에만 넣어도 되나요? {#usage-tip}
 
 필수 형식과 제한은 [입력 필드](/components/input) 근처에 항상 보여 주세요. 용어의 뜻이나 제출 기관을 찾는 방법처럼 필요한 사람만 읽을 내용은 도움말에 넣습니다.

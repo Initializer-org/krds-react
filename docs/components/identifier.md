@@ -10,6 +10,14 @@
 
 <<< ./demos/Identifier.tsx
 
+## 운영 기관을 두 언어로 안내 {#example}
+
+언어를 전환하면 로고의 대체 텍스트와 운영 주체 안내문, 발음에 사용하는 언어 정보가 함께 바뀝니다.
+
+<div class="demo vp-raw"><ReactDemo name="IdentifierLocale" /></div>
+
+<<< ./demos/IdentifierLocale.tsx
+
 ## 서비스 이름과 운영기관 이름이 다르면 무엇을 쓰나요? {#usage-tip}
 
 운영 책임이 있는 기관의 정식 명칭을 씁니다. 문의 주소와 담당 부서는 [푸터](/components/footer)에 적어 누구에게 연락해야 하는지 알려 주세요.

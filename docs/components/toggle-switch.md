@@ -10,6 +10,14 @@
 
 <<< ./demos/ToggleSwitch.tsx
 
+## 알림 설정 저장 실패 시 복원 {#example}
+
+저장 중에는 추가 변경을 막습니다. 실패 재현을 선택하면 이전 값으로 되돌리고 결과를 안내합니다. 실제 서버 요청은 보내지 않습니다.
+
+<div class="demo vp-raw"><ReactDemo name="ToggleSwitchSave" /></div>
+
+<<< ./demos/ToggleSwitchSave.tsx
+
 ## 스위치를 바꾸면 바로 저장해야 하나요? {#usage-tip}
 
 즉시 적용되는 설정에 사용하고 저장 요청이 실패하면 원래 값으로 복구한 뒤 이유를 알려 주세요. 제출할 때 한꺼번에 반영하는 항목에는 [체크박스](/components/checkbox)가 어울립니다.

@@ -10,6 +10,14 @@
 
 <<< ./demos/SkipLink.tsx
 
+## 반복 메뉴를 건너뛰고 본문에 초점 두기 {#example}
+
+예제 안에서 Tab 키로 건너뛰기 링크에 진입한 뒤 Enter 키를 누르세요. 본문에 `tabIndex={-1}`을 주면 일반 탭 순서에 추가하지 않고 초점을 옮길 수 있습니다.
+
+<DemoFrame src="/frame/skip-link/example" title="반복 메뉴를 건너뛰고 본문에 초점 두기" :height="240" />
+
+<<< ./demos/SkipLinkFocus.tsx
+
 ## 건너뛰기 링크를 눌러도 본문으로 가지 않으면 어떻게 하나요? {#usage-tip}
 
 대상 ID가 실제 본문에 한 번만 있는지 확인하세요. 링크를 [헤더](/components/header) 앞에 두고 Tab과 Enter 키로 실행한 뒤 다음 초점이 본문에 오는지 점검합니다.

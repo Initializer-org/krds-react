@@ -10,6 +10,14 @@
 
 <<< ./demos/Link.tsx
 
+## 외부 사이트를 새 창으로 열기 {#example}
+
+링크 문구에 목적지를 명시하고 새 창이 열린다는 사실을 미리 알립니다.
+
+<div class="demo vp-raw"><ReactDemo name="LinkExternal" /></div>
+
+<<< ./demos/LinkExternal.tsx
+
 ## 다운로드와 화면 전환에도 버튼을 써야 하나요? {#usage-tip}
 
 파일이나 페이지의 주소가 있다면 링크를 사용하고 목적지를 문구에 포함합니다. 저장 요청이나 대화 상자 열기처럼 현재 화면에서 실행할 동작에는 [버튼](/components/button)을 사용합니다.

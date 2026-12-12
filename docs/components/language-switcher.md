@@ -10,6 +10,14 @@
 
 <<< ./demos/LanguageSwitcher.tsx
 
+## 언어 선택과 메뉴 닫기 {#example}
+
+선택된 코드로 안내문의 언어를 바꾸고 메뉴를 닫습니다. 예제에서는 현재 문서의 언어 설정을 유지합니다.
+
+<div class="demo vp-raw"><ReactDemo name="LanguageSwitcherControlled" /></div>
+
+<<< ./demos/LanguageSwitcherControlled.tsx
+
 ## 언어를 선택하면 본문도 자동으로 번역되나요? {#usage-tip}
 
 언어 선택 후 번역 리소스를 바꾸거나 대응하는 언어별 경로로 이동하는 처리는 앱에서 합니다. [헤더](/components/header)와 본문, 문서의 `lang` 값도 함께 갱신하세요.

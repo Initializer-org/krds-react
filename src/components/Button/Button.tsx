@@ -10,7 +10,7 @@ type PolymorphicButtonComponent = <T extends ElementType = 'button'>(
 
 /**
  * KRDS Button Component
- * @param variant button variant ('primary' | 'secondary' | 'tertiary' | 'text' | 'icon')
+ * @param variant button variant ('primary' | 'secondary' | 'tertiary' | 'text' | 'link' | 'icon')
  * @param size button size ('xsmall' | 'small' | 'medium' | 'large' | 'xlarge')
  * @param className custom class name
  */

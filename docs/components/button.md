@@ -10,6 +10,14 @@
 
 <<< ./demos/Button.tsx
 
+## 저장 중 중복 제출 방지 {#example}
+
+제출 처리를 폼에 모으고 저장 중에는 버튼을 비활성화합니다. 예제에서는 서버 응답을 타이머로 대신합니다.
+
+<div class="demo vp-raw"><ReactDemo name="ButtonSubmit" /></div>
+
+<<< ./demos/ButtonSubmit.tsx
+
 ## 폼에서 취소를 눌렀는데 왜 제출되나요? {#usage-tip}
 
 폼 안에서 제출 외의 동작에는 `type="button"`을 명시하고 제출용 버튼에는 `type="submit"`을 지정하세요. 다른 페이지로 이동할 때는 [링크](/components/link)를 사용합니다.
