@@ -7,6 +7,7 @@ import ComponentApi from './ComponentApi.vue'
 import ComponentList from './ComponentList.vue'
 import DemoFrame from './DemoFrame.vue'
 import DocTabs from './DocTabs.vue'
+import DocsHome from './DocsHome.vue'
 import FrameworkSwitch from './FrameworkSwitch.vue'
 import NotFound from './NotFound.vue'
 import ReactDemo from './ReactDemo.vue'
@@ -27,6 +28,7 @@ export default {
     app.component('ComponentList', ComponentList)
     app.component('DemoFrame', DemoFrame)
     app.component('DocTabs', DocTabs)
+    app.component('home', DocsHome)
     app.component('FrameworkSwitch', FrameworkSwitch)
     app.component('ReactDemo', ReactDemo)
   }
