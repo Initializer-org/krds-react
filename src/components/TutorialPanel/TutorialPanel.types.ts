@@ -24,10 +24,15 @@ export interface TutorialPanelContextValue {
   onTabChange: (tab: 'help' | 'tutorial') => void
 }
 export interface TutorialPanelRootProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onToggle'> {
+  /** 외부에서 제어하는 따라하기 패널의 열림 상태 */
   isOpen?: boolean
+  /** 열거나 닫을 때 다음 열림 상태를 전달하는 함수 */
   onOpenChange?: (isOpen: boolean) => void
+  /** 현재 표시할 도움말 또는 따라하기 탭 */
   activeTab?: 'help' | 'tutorial'
+  /** 처음 열 때 표시할 탭 */
   defaultActiveTab?: 'help' | 'tutorial'
+  /** 사용자가 선택한 탭 값을 받는 함수 */
   onTabChange?: (tab: 'help' | 'tutorial') => void
   children: ReactNode
 }

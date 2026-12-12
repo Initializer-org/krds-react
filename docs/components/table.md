@@ -14,6 +14,14 @@
 
 조회가 끝나면 결과가 없다는 문구와 검색 조건 변경 방법을 표시합니다. 결과가 없을 때는 이동할 곳이 없는 [페이지네이션](/components/pagination)도 숨깁니다.
 
+## React에서 검색 결과를 표로 렌더링하려면? {#implementation}
+
+`Table.Tbody` 안에서 결과를 `map`으로 순회하고 `Table.Tr`에 고유한 `key`를 지정합니다. 열 제목과 같은 순서로 `Table.Td`를 배치하세요.
+
+[실습에서 확인하기 — 데이터 조회와 재시도](/guide/data-lookup)
+
+[검색 조건과 페이지 번호를 함께 관리하는 표 예제](/components/pagination#example)
+
 ## API
 
 ## Table

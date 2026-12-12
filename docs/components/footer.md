@@ -14,6 +14,10 @@
 
 하단에 기관명, 주소, 실제 연락 가능한 전화번호를 함께 적습니다. 사이트 운영 주체를 짧게 강조하려면 [운영기관 식별자](/components/identifier)를 함께 사용하세요.
 
+## React에서 기관 정보가 두 번 나오면 어떻게 하나요? {#implementation}
+
+이미 별도의 `Identifier`를 렌더링한다면 `<Footer hideIdentifier />`로 내장 식별 영역을 숨깁니다. 주소와 연락처는 `address`와 `contacts`에 유지할 수 있습니다.
+
 ## API
 
 ## Footer

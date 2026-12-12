@@ -14,6 +14,10 @@
 
 현재 경로에 해당하는 항목만 선택 상태로 표시하고 상위 그룹은 펼쳐 둡니다. 사이트 전체에서의 위치는 [브레드크럼](/components/breadcrumb)으로 보여 주세요.
 
+## React에서 현재 경로를 사이드 메뉴에 표시하려면? {#implementation}
+
+경로 비교 결과를 `SideNavigation.Item`의 `active`에 전달하고 해당 링크에 `aria-current="page"`를 지정합니다.
+
 ## API
 
 ## SideNavigation

@@ -6,6 +6,7 @@ import {
   CheckboxGroup,
   DateInput,
   FileUpload,
+  type FileItem,
   Radio,
   RadioGroup,
   Select,
@@ -31,6 +32,7 @@ const requests = [
 ] as const
 
 export default function ShowcaseDemo() {
+  const [files, setFiles] = useState<FileItem[]>([])
   const [terms, setTerms] = useState({ privacy: false, identifier: false, notice: false })
   const allAgreed = Object.values(terms).every(Boolean)
   const [keyword, setKeyword] = useState('')
@@ -144,9 +146,11 @@ export default function ShowcaseDemo() {
         <section className="showcase-card" aria-labelledby="showcase-files">
           <h3 id="showcase-files">증빙 서류 첨부</h3>
           <FileUpload
+            files={files}
+            onFilesChange={setFiles}
             title="가족관계증명서"
             description="PDF, JPG, PNG · 10MB 이하"
-            acceptedFileTypes={['.pdf', '.jpg', '.png']}
+            acceptedFileTypes={['pdf', 'jpg', 'jpeg', 'png']}
             maxFileSize={10 * 1024 * 1024}
           />
           <p className="showcase-links">

@@ -14,6 +14,10 @@
 
 공식 배너는 정부 서비스임을 알리는 용도로 사용합니다. 실제 운영 주체는 [운영기관 식별자](/components/identifier)에 별도로 표시하고 예제 문구는 해당하는 서비스에만 적용하세요.
 
+## React에서 서비스에 따라 배너 표시를 바꾸려면? {#implementation}
+
+서비스 설정이 확인된 경우에만 `{showBanner && <Masthead text={notice} />}`를 렌더링합니다. 빈 문자열을 넘겨 배너 공간을 남기지 마세요.
+
 ## API
 
 ## Masthead

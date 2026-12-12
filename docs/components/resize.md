@@ -14,6 +14,10 @@
 
 최대 크기에서 [헤더](/components/header)의 메뉴가 잘리거나 하단 버튼이 본문을 가리지 않는지 확인합니다. 키보드로 기본 크기 복원도 가능해야 합니다.
 
+## React에서 처음 표시할 배율을 정하려면? {#implementation}
+
+`defaultValue="lg"`처럼 `ResizeScale` 값을 지정합니다. 외부 설정이 계속 바뀌는 경우에는 `value`와 `onChange`로 제어합니다.
+
 ## API
 
 ## Resize

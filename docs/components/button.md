@@ -16,6 +16,12 @@
 
 [민원 신청서에서 본인확인 수단 선택과 입력 검증 연결하기](/guide/application)
 
+## React에서 Enter로도 제출되게 하려면? {#implementation}
+
+`Button`에 `type="submit"`을 주고 폼의 `onSubmit` 한 곳에서 처리합니다. 같은 요청을 버튼의 `onClick`에 또 등록하지 마세요.
+
+[실습에서 확인하기 — 로그인 상태와 오류 처리](/guide/login)
+
 ## API
 
 ## Button

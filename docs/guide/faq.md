@@ -1,5 +1,5 @@
 ---
-title: KRDS React 자주 묻는 질문
+title: 자주 묻는 질문
 description: 'KRDS React의 공식 패키지와의 차이, 설치 패키지명, React 지원 버전, Next.js 사용법, 스타일과 접근성 검증 범위를 설명합니다.'
 ---
 

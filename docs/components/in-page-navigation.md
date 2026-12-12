@@ -14,6 +14,10 @@
 
 목차의 `#process`와 본문 제목의 `id="process"`처럼 철자와 대소문자를 맞추고 중복 ID를 제거하세요. 페이지 간 이동에는 [사이드 메뉴](/components/side-navigation)를 사용합니다.
 
+## React에서 본문만 별도로 스크롤된다면 어떻게 하나요? {#implementation}
+
+스크롤 영역에 `ref`를 달고 같은 참조를 `scrollContainerRef`로 넘깁니다. 목차의 `href`와 일치하는 제목이 해당 영역 안에 있어야 합니다.
+
 ## API
 
 ## InPageNavigation

@@ -14,6 +14,10 @@
 
 선택한 탭에 대응하는 패널이 실제로 렌더링되는지, 식별자가 정확히 일치하는지 확인하세요. 여러 내용을 동시에 펼쳐 보려면 [아코디언](/components/accordion)을 사용합니다.
 
+## React에서 외부 버튼으로 탭을 바꾸려면? {#implementation}
+
+`Tab`에 `value={active}`와 `onValueChange={setActive}`를 전달합니다. 외부 버튼은 `TabTrigger`에 지정한 값으로 `setActive`를 호출합니다.
+
 ## API
 
 ## Tab

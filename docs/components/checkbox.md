@@ -20,6 +20,12 @@
 
 여러 약관에 각각 동의할 때는 체크박스를 사용합니다. ‘동의함’과 ‘동의하지 않음’ 중 하나만 선택해야 하면 [라디오 버튼](/components/radio)으로 묶으세요.
 
+## React에서 체크 상태를 직접 관리하려면? {#implementation}
+
+`checked={agreed}`와 `onChange={e => setAgreed(e.target.checked)}`를 함께 전달합니다. `value`는 제출 값이고 선택 상태는 `checked`입니다.
+
+[실습에서 확인하기 — 다단계 신청서와 입력값 유지](/guide/multi-step)
+
 ## API
 
 ## Checkbox

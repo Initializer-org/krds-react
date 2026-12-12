@@ -14,6 +14,10 @@
 
 접수 기한과 필수 서류는 항상 표시하고 예외 사례만 접어 두세요. 여러 질문을 한 목록으로 묶으려면 [아코디언](/components/accordion)을 사용합니다.
 
+## React에서 외부 버튼으로 설명을 열려면? {#implementation}
+
+`expanded={open}`과 `onToggle={setOpen}`을 전달합니다. 외부 버튼도 같은 `setOpen`을 사용해야 화면과 버튼 상태가 일치합니다.
+
 ## API
 
 ## Disclosure

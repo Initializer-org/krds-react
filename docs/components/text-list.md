@@ -14,6 +14,10 @@
 
 순서가 없는 준비물은 글머리표로, 순서대로 따라야 하는 절차는 번호로 표시합니다. 사용자가 지금 어느 절차에 있는지도 보여 줘야 하면 [단계 표시기](/components/step-indicator)를 사용하세요.
 
+## React에서 글머리를 숫자로 바꾸려면? {#implementation}
+
+`TextList`에 `type="decimal"`을 지정합니다. 항목 문구 앞에 번호를 또 적으면 두 번 나타날 수 있습니다.
+
 ## API
 
 ## TextList

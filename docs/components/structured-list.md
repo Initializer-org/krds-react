@@ -14,6 +14,12 @@
 
 각 신청의 상세 설명과 작업 버튼을 함께 보여 줄 때는 카드를 사용합니다. 날짜나 금액을 항목끼리 비교하는 것이 중요하다면 [표](/components/table)가 적합합니다.
 
+## React에서 정렬 후에도 각 카드 상태를 유지하려면? {#implementation}
+
+`map`으로 만드는 `StructuredListItem`의 `key`를 신청 ID로 지정합니다. 배열 순번을 사용하면 정렬 후 다른 항목에 상태가 연결될 수 있습니다.
+
+[실습에서 확인하기 — 데이터 조회와 재시도](/guide/data-lookup)
+
 ## API
 
 ## StructuredList

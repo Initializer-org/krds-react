@@ -20,6 +20,10 @@
 
 단계를 따라가며 참고할 설명은 패널에 둡니다. 사용자가 확인 후에만 다음 작업으로 넘어가야 한다면 [모달](/components/modal)을 선택합니다.
 
+## React에서 따라하기 탭을 먼저 열려면? {#implementation}
+
+`TutorialPanel`에 `defaultActiveTab="tutorial"`을 지정합니다. 외부에서 탭을 바꿔야 하면 `activeTab`과 `onTabChange`를 함께 사용합니다.
+
 ## API
 
 ## HelpPanel
