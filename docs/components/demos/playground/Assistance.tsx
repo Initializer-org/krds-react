@@ -101,11 +101,11 @@ function ApplicationHelp() {
     >
       <HelpPanelTrigger className="pg-help-trigger" aria-label="신청서 도움말" />
       <HelpPanelContent srOnlyTitle="신청서 작성 도움말">
-        <HelpPanelClose />
-        <HelpSection
-          title="작성 전 확인하세요"
-          description="이름, 신청 유형, 개인정보 수집·이용 동의는 필수입니다. 실제 개인정보 대신 예시를 사용하세요."
-        >
+        <HelpPanelClose>
+          접어두기 <i className="svg-icon ico-angle right" aria-hidden="true" />
+        </HelpPanelClose>
+        <HelpSection title="작성 전 확인하세요">
+          <p>이름, 신청 유형, 개인정보 수집·이용 동의는 필수입니다. 실제 개인정보 대신 예시를 사용하세요.</p>
           <p>신청이 되지 않으면 빨간색으로 표시된 항목을 확인하세요. 첨부 파일은 한 개당 10MB까지 선택할 수 있습니다.</p>
           <ul className="link-list">
             <li>
@@ -130,9 +130,11 @@ export default function Assistance() {
     <>
       <h3 className="sr-only">신청서 도움말</h3>
       <div className="pg-row">
-        <Tooltip className="krds-btn small text" text="예시 화면에서는 본인 인증이나 실제 민원 신청을 진행하지 않습니다.">
-          본인 인증 안내
-        </Tooltip>
+        <div>
+          <Tooltip className="krds-btn small text" text="예시 화면에서는 본인 인증이나 실제 민원 신청을 진행하지 않습니다.">
+            본인 인증 안내
+          </Tooltip>
+        </div>
         <div className="pg-context">
           수령 방법
           <ContextualHelp title="수령 방법 안내" alignment="center" position="bottom">

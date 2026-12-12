@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react'
+import { useLayoutEffect, useRef, useState, type FormEvent } from 'react'
 import {
   Button,
   Checkbox,
@@ -15,6 +15,114 @@ import {
 } from '@krds.ui/react'
 
 const initial = { name: '', phone: '', type: '', content: '', receive: 'online', agree: false, notify: true }
+
+function RequestedDate() {
+  const input = useRef<HTMLInputElement>(null)
+  const returnFocus = useRef(false)
+  const [value, setValue] = useState('')
+  const [position, setPosition] = useState<'top' | 'bottom'>('bottom')
+  // null은 닫힘, 빈 배열은 날짜를 고르기 전이다.
+  const [selection, setSelection] = useState<string[] | null>(null)
+  const open = selection !== null
+
+  useLayoutEffect(() => {
+    const field = input.current?.parentElement
+    const calendar = field?.closest('.calendar-conts')?.querySelector<HTMLElement>('.calendar-wrap')
+    if (!field || !calendar) return
+    if (!open) {
+      if (returnFocus.current) field.querySelector<HTMLButtonElement>('.form-btn-datepicker')?.focus()
+      returnFocus.current = false
+      return
+    }
+    // KRDS의 bottom은 달력 하단을 입력란 위에 붙이는 배치다.
+    const { top, bottom } = field.getBoundingClientRect()
+    setPosition(top >= calendar.offsetHeight || top >= window.innerHeight - bottom ? 'bottom' : 'top')
+
+    const closeList = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return
+      const button = calendar.querySelector<HTMLButtonElement>('.btn-cal-switch[aria-expanded="true"]')
+      if (!button) return
+      event.stopPropagation()
+      button.click()
+      button.focus()
+    }
+    calendar.addEventListener('keydown', closeList)
+    return () => calendar.removeEventListener('keydown', closeList)
+  }, [open])
+
+  // DateInput의 value는 확정값으로 유지하고, 달력에서 고르는 중인 날짜만 따로 표시한다.
+  useLayoutEffect(() => {
+    const table = input.current?.closest('.calendar-conts')?.querySelector('tbody')
+    if (!table) return
+    const [start, end] = selection ?? []
+    const markDays = () => {
+      for (const cell of table.querySelectorAll<HTMLTableCellElement>('td[data-date]')) {
+        const date = cell.dataset.date
+        const button = cell.querySelector('button')
+        if (!date || !button) continue
+        const selected = !!start && !button.disabled && date >= start && date <= (end ?? start)
+        cell.classList.toggle('period', selected)
+        cell.classList.toggle('start', selected && date === start)
+        cell.classList.toggle('end', selected && date === end)
+        button.setAttribute('aria-pressed', String(selected))
+      }
+    }
+    markDays()
+    if (!selection) return
+    // 연·월 변경 시 같은 셀이 다른 날짜를 표시한다.
+    const observer = new MutationObserver(markDays)
+    observer.observe(table, { subtree: true, attributeFilter: ['data-date'] })
+    return () => observer.disconnect()
+  }, [selection])
+
+  function focusSwitch() {
+    const option = document.activeElement?.closest('.calendar-select')
+    option?.parentElement?.querySelector<HTMLButtonElement>('.btn-cal-switch')?.focus()
+  }
+
+  return (
+    <DateInput
+      ref={input}
+      id="pg-date"
+      label="희망 처리일"
+      size="medium"
+      value={value}
+      isCalendarOpen={open}
+      calendarPosition={position}
+      onYearChange={focusSwitch}
+      onMonthChange={focusSwitch}
+      onFocus={() => setSelection(null)}
+      onChange={date => {
+        if (!selection) setValue(date)
+        else if (selection.length === 1 && date >= selection[0]) setSelection([selection[0], date])
+        else setSelection([date])
+      }}
+      onTodayClick={() => {
+        setSelection(days => {
+          const today = days?.at(-1)
+          return today ? [today, today] : days
+        })
+      }}
+      onCalendarOpenChange={next => {
+        returnFocus.current = !next && !!input.current?.closest('.calendar-conts')?.contains(document.activeElement)
+        setSelection(next && !open ? [] : null)
+      }}
+      onCancel={() => {
+        returnFocus.current = true
+      }}
+      onConfirm={() => {
+        const [start, end] = selection ?? []
+        if (!start) {
+          returnFocus.current = false
+          return setSelection([])
+        }
+        setValue(end && end !== start ? start + ' ~ ' + end : start)
+        returnFocus.current = true
+      }}
+    />
+  )
+}
+
 export default function ApplicationForm() {
   const [form, setForm] = useState(initial)
   const [files, setFiles] = useState<FileItem[]>([])
@@ -98,7 +206,7 @@ export default function ApplicationForm() {
             </p>
           )}
         </div>
-        <DateInput size="medium" key={resetKey} label="희망 처리일" />
+        <RequestedDate key={resetKey} />
         <Textarea
           label="신청 내용"
           placeholder="예시 내용을 입력하세요"

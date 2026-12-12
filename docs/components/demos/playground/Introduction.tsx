@@ -60,16 +60,7 @@ function Listen({ text, language }: { text: string; language: string }) {
   return (
     <div>
       <Button variant="tertiary" size="small" onClick={toggle}>
-        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
-          {reading ? (
-            <rect x="5" y="5" width="14" height="14" rx="2" />
-          ) : (
-            <>
-              <path d="M3 9h4l6-5v16l-6-5H3z" />
-              <path d="M16 8q4 4 0 8m3-11q7 7 0 14" stroke="currentColor" strokeWidth="1.7" fill="none" />
-            </>
-          )}
-        </svg>
+        <i className={`svg-icon ${reading ? 'pg-stop' : 'pg-volume'}`} aria-hidden="true" />
         {reading ? '읽기 중지' : '안내 듣기'}
       </Button>
       {failed && <p role="status">이 기기에서 선택한 언어를 읽을 수 없습니다.</p>}

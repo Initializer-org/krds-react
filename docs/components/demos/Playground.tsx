@@ -19,7 +19,8 @@ import {
   TabPanel,
   TabTrigger,
   Table,
-  TextList
+  TextList,
+  TextListItem
 } from '@krds.ui/react'
 import ApplicationForm from './playground/ApplicationForm'
 import Assistance from './playground/Assistance'
@@ -108,9 +109,9 @@ export default function Playground() {
                   </TabPanel>
                   <TabPanel value="process">
                     <TextList type="ordered">
-                      <li>신청 내용을 입력합니다.</li>
-                      <li>입력 오류를 확인하고 수정합니다.</li>
-                      <li>확인 모달에서 예시 신청 결과를 확인합니다.</li>
+                      <TextListItem number="1. ">신청 내용을 입력합니다.</TextListItem>
+                      <TextListItem number="2. ">입력 오류를 확인하고 수정합니다.</TextListItem>
+                      <TextListItem number="3. ">확인 모달에서 예시 신청 결과를 확인합니다.</TextListItem>
                     </TextList>
                   </TabPanel>
                 </TabContent>

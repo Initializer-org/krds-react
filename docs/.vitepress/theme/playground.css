@@ -305,6 +305,12 @@ body:has(.krds-playground) {
 .krds-playground .pg-title-row {
   margin-top: 2.4rem;
 }
+.krds-playground .pg-volume {
+  mask: url('../../components/demos/playground/ico_volume.svg') center / contain no-repeat;
+}
+.krds-playground .pg-stop {
+  mask: url('../../components/demos/playground/ico_stop.svg') center / contain no-repeat;
+}
 .krds-playground .pg-intro p + p {
   margin-top: 0.8rem;
   font-size: 1.6rem;
@@ -348,6 +354,9 @@ body:has(.krds-playground) {
 }
 .krds-playground .pg-stack :is(input, select, textarea, #pg-files) {
   scroll-margin-top: calc(var(--pg-header, 17rem) + 6rem);
+}
+.krds-playground .pg-stack textarea.krds-input {
+  resize: vertical;
 }
 .krds-playground .krds-side-navigation .lnb-list > li > .lnb-btn[aria-current]::before {
   width: 100%;
@@ -408,7 +417,8 @@ body:has(.krds-playground) {
 .krds-playground .pg-help-trigger {
   position: static;
 }
-.krds-playground .krds-help-panel .help-title > .icon {
+.krds-playground .krds-help-panel .help-title > .icon,
+.krds-playground .krds-help-panel .fold .ico-fold {
   display: none;
 }
 .krds-playground .pg-coach-finish {
