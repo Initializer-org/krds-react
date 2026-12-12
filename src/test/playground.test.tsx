@@ -86,8 +86,13 @@ test.each([1920, 390])('%ipx에서 희망 처리일을 확인할 때만 반영�
   await open()
   await button('오늘').click()
   expect(input).toHaveValue('2026.02.01')
-  await userEvent.click(screen.getByLabelText('신청 내용'))
-  expect(screen.getByLabelText('신청 내용')).toHaveFocus()
+  // 달력은 남은 공간에 따라 입력란 위(.bottom) 또는 아래에 열린다.
+  // 달력 반대쪽의 입력란을 실제로 클릭해 닫힘과 초점 이동을 함께 확인한다.
+  const above = container.querySelector('.calendar-wrap.bottom')
+  const outside = screen.getByLabelText(above ? '신청 내용' : '연락처 (선택)')
+  await userEvent.click(outside)
+  expect(trigger).toHaveAttribute('aria-expanded', 'false')
+  expect(outside).toHaveFocus()
   expect(input).toHaveValue('2026.02.01')
   expect(container.querySelector('.form-hint-invalid')).toBeNull()
   await button('초기화').click()

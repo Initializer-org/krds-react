@@ -1,6 +1,6 @@
 # 브레드크럼 Breadcrumb
 
-`Breadcrumb`에 경로별 `text`와 `href`를 담은 `items`를 전달하면 상위 메뉴로 돌아가는 경로를 표시할 수 있습니다.
+React 브레드크럼 UI는 현재 페이지가 메뉴 구조의 어디에 있는지 보여 줍니다. `Breadcrumb`의 `items`에 홈부터 현재 페이지까지 순서대로 `text`와 `href`를 지정하세요.
 
 ## 기본
 
@@ -12,7 +12,9 @@
 
 ## 현재 위치와 상위 경로 구분 {#example}
 
-탐색 영역의 용도를 알리고 마지막 경로는 다시 이동할 수 없게 설정합니다.
+‘홈 → 시작하기 → 단계별 신청’에서 앞의 두 항목은 상위 페이지로 이동합니다. [items](/components/breadcrumb?tab=api#api-breadcrumb-prop-items)의 마지막 항목에는 `aria-current="page"`가 자동으로 붙습니다. 이 항목에 `disabled: true`를 지정하면 `href`가 제거되어 현재 페이지를 다시 열지 않습니다.
+
+탭 키로 상위 경로 두 곳만 방문하는지 확인하세요. [사이드 메뉴](/components/side-navigation)와 함께 사용한다면 [ariaLabel](/components/breadcrumb?tab=api#api-breadcrumb-prop-aria-label)로 두 탐색 영역을 구별하세요.
 
 <div class="demo vp-raw"><ReactDemo name="BreadcrumbCurrent" /></div>
 

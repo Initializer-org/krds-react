@@ -63,7 +63,7 @@
     "format": "oxfmt",
     "test": "vitest",
     "docs:dev": "vitepress dev docs",
-    "docs:build": "vitepress build docs",
+    "docs:build": "vitepress build docs && node scripts/generate-share-cards.mjs",
     "docs:preview": "vitepress preview docs",
     "prepublishOnly": "pnpm run build",
     "docs:mobile": "node scripts/check-docs-mobile.mjs",

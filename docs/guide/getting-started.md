@@ -92,6 +92,22 @@ krds-react CSS는 글꼴로 Pretendard GOV를 지정하지만 글꼴 파일은 �
 
 [민원 신청서 만들기](/guide/application)에서 입력 검증과 본인확인 수단 선택을 실습하고, [AI로 개발하기](/guide/ai)에서 예제와 API가 포함된 문서를 확인하세요.
 
+## 설치 후 컴포넌트를 찾지 못하면 어떻게 하나요? {#troubleshooting}
+
+`npm ls react react-dom @krds.ui/react`로 버전을 확인하세요. React와 React DOM은 각각 18.2 이상이어야 합니다. 이름이 잘못된 경우 `@krds.ui/react`에서 `Button`을 이름으로 가져오고, ESM 프로젝트에서 `import`를 사용하세요.
+
+다른 환경에서 옮겨 왔다면 [프레임워크별 패키지와 문서 범위](/guide/faq#component-coverage)를 먼저 비교하세요.
+
+## 버튼에 스타일이 없거나 다른 CSS와 충돌하면 어떻게 하나요? {#style-conflicts}
+
+앱 진입점 또는 Next.js의 루트 레이아웃에서 `import '@krds.ui/react/style'`을 한 번 실행하세요. 페이지를 전환할 때만 모양이 바뀐다면 각 페이지가 서로 다른 순서로 전역 스타일을 불러오는지 확인합니다.
+
+개발자 도구에서 [버튼](/components/button)을 선택해 적용된 여백과 색상 규칙을 확인하세요. 전역 초기화 규칙이 덮어쓰면 적용 범위를 좁히고, 필요한 화면 안에서만 디자인 토큰을 조정합니다.
+
+## 서버 렌더링과 브라우저의 첫 화면이 다르면 어떻게 하나요? {#ssr-check}
+
+Next.js App Router에서 상태나 이벤트를 사용하는 파일 첫 줄에 `'use client'`를 넣고 해당 파일 안에서 핸들러를 만드세요. 첫 렌더에서는 서버와 같은 값을 사용하고 `localStorage`는 `useEffect`에서 읽습니다.
+
 ## 실습 예제
 
 - [로그인 폼과 오류 처리](/guide/login)에서 중복 제출을 막고 입력 오류를 표시합니다.
