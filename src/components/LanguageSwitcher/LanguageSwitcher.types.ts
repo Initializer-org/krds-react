@@ -27,6 +27,7 @@ export interface LanguageSwitcherProps extends Omit<HTMLAttributes<HTMLDivElemen
   closeOnClickOutside?: boolean
 }
 export interface LanguageSwitcherContextValue {
+  menuId: string
   value: string
   onChange: (value: string, option: LanguageOption) => void
   options: LanguageOption[]

@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { defineConfig, postcssIsolateStyles } from 'vitepress'
-import type { HeadConfig, MarkdownRenderer } from 'vitepress'
+import type { MarkdownRenderer } from 'vitepress'
 import { componentGroups, krdsGuides } from './component-groups.ts'
 import { cursorRule, writeAiFiles } from './llms.ts'
 import { pageDescription } from './pages.ts'
@@ -135,13 +135,10 @@ export default defineConfig({
       })
     ]
   },
-  transformHead({ pageData, assets }) {
+  transformHead({ pageData }) {
     // 기본 404는 transformPageData를 거치지 않는 VitePress 가상 페이지다.
     if (pageData.relativePath === '404.md') return [['meta', { name: 'robots', content: 'noindex, follow' }]]
-    // KRDS 글꼴은 CSS를 읽기 전에 미리 받는다.
-    return assets
-      .filter(file => /\/PretendardGOV-[\w.-]+\.woff2$/.test(file))
-      .map((href): HeadConfig => ['link', { rel: 'preload', href, as: 'font', type: 'font/woff2', crossorigin: '' }])
+    return []
   },
   async buildEnd(siteConfig) {
     await writeAiFiles(siteConfig.srcDir, siteConfig.outDir, siteUrl)
@@ -259,6 +256,15 @@ export default defineConfig({
         plugins: [
           // 예제 영역(.vp-raw)에 VitePress 본문·기본 스타일(vp-doc.css, base.css)이 새지 않도록 격리
           postcssIsolateStyles(),
+          {
+            // 문서는 자체 호스팅하므로 패키지 CSS의 외부 글꼴을 중복으로 불러오지 않는다.
+            postcssPlugin: 'docs-local-fonts',
+            AtRule: {
+              import(rule) {
+                if (rule.params.includes('/pretendard-gov.min.css')) rule.remove()
+              }
+            }
+          },
           {
             // KRDS는 html font-size를 62.5%(1rem = 10px)로 두므로, 16px 기준인 VitePress 테마의 rem을 px로 고정한다
             postcssPlugin: 'vitepress-rem-to-px',

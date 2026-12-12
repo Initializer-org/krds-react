@@ -50,6 +50,7 @@ export const LanguageSwitcherRoot = forwardRef<HTMLDivElement, LanguageSwitcherP
       onChange: onOpenChange
     })
 
+    const menuId = React.useId()
     const dropdownRef = useRef<HTMLDivElement>(null)
     const buttonRef = useRef<HTMLButtonElement>(null)
     const _ref = useMergeRefs(ref, dropdownRef)
@@ -80,6 +81,7 @@ export const LanguageSwitcherRoot = forwardRef<HTMLDivElement, LanguageSwitcherP
 
     const contextValue = useMemo(
       () => ({
+        menuId,
         value: currentValue,
         onChange: setCurrentValue,
         options,
@@ -88,7 +90,7 @@ export const LanguageSwitcherRoot = forwardRef<HTMLDivElement, LanguageSwitcherP
         buttonRef,
         itemRefs
       }),
-      [currentValue, setCurrentValue, options, isOpen, setIsOpen, buttonRef]
+      [menuId, currentValue, setCurrentValue, options, isOpen, setIsOpen, buttonRef]
     )
 
     return (
@@ -102,7 +104,7 @@ export const LanguageSwitcherRoot = forwardRef<HTMLDivElement, LanguageSwitcherP
 )
 
 const Trigger = forwardRef<HTMLButtonElement, { label?: string; className?: string }>(({ label = 'Language', className }, ref) => {
-  const { open, setOpen, value, options, buttonRef } = useLanguageSwitcherContext()
+  const { menuId, open, setOpen, value, options, buttonRef } = useLanguageSwitcherContext()
   const currentLabel = options.find(opt => opt.value === value)?.label || value || label
   const _ref = useMergeRefs(ref, buttonRef)
 
@@ -112,8 +114,8 @@ const Trigger = forwardRef<HTMLButtonElement, { label?: string; className?: stri
       variant="text"
       size="small"
       onClick={() => setOpen(!open)}
-      aria-expanded={open}
-      aria-controls="language-dropdown"
+      aria-expanded={Boolean(open)}
+      aria-controls={menuId}
       aria-haspopup="listbox"
       className={classNames('drop-btn', open && 'active', className)}
     >
@@ -127,7 +129,7 @@ const Trigger = forwardRef<HTMLButtonElement, { label?: string; className?: stri
 })
 
 const Menu = forwardRef<HTMLDivElement, LanguageSwitcherMenuProps>(({ className, children }, ref) => {
-  const { open } = useLanguageSwitcherContext()
+  const { menuId, open } = useLanguageSwitcherContext()
   const menuRef = useRef<HTMLDivElement>(null)
   const _ref = useMergeRefs(ref, menuRef)
 
@@ -154,13 +156,7 @@ const Menu = forwardRef<HTMLDivElement, LanguageSwitcherMenuProps>(({ className,
   }, [open])
 
   return (
-    <div
-      ref={_ref}
-      className={classNames('drop-menu', className)}
-      style={{ display: open ? 'block' : 'none' }}
-      role="listbox"
-      id="language-dropdown"
-    >
+    <div ref={_ref} className={classNames('drop-menu', className)} style={{ display: open ? 'block' : 'none' }} role="listbox" id={menuId}>
       <div className="drop-in">{children}</div>
     </div>
   )
