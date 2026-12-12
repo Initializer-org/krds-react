@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { Header, LanguageSwitcher, Masthead, Modal, Resize, TextInput } from '@krds.ui/react'
 import { componentGroups } from '../../../.vitepress/component-groups'
 
@@ -109,8 +109,29 @@ function ComponentSearch() {
 
 export default function PlaygroundHeader({ language, onLanguage }: { language: string; onLanguage: (value: string) => void }) {
   const [languageOpen, setLanguageOpen] = useState(false)
+  const [mobileOpen, setMobileOpen] = useState(false)
+  const openMobileMenu = useCallback(() => setMobileOpen(true), [])
+  const closeMobileMenu = useCallback(() => setMobileOpen(false), [])
+  const header = useRef<HTMLElement>(null)
   const trigger = useRef<HTMLButtonElement>(null)
   const resize = useRef<HTMLButtonElement>(null)
+
+  // 모바일 분류 링크가 제공하는 열림 상태를 화면 읽기 도구에도 전달한다.
+  useEffect(() => {
+    if (!mobileOpen) return
+    const categories = header.current?.querySelectorAll('#mobile-nav .gnb-sub-trigger.has-depth3')
+    if (!categories?.length) return
+    const syncExpanded = () => {
+      for (const category of categories) {
+        category.setAttribute('aria-expanded', String(category.classList.contains('active')))
+      }
+    }
+    syncExpanded()
+    const observer = new MutationObserver(syncExpanded)
+    for (const category of categories) observer.observe(category, { attributeFilter: ['class'] })
+    return () => observer.disconnect()
+  }, [mobileOpen])
+
   useEffect(() => {
     const previousZoom = document.body.style.zoom
     // 메뉴 링크로 문서를 옮기면 닫기 전환이 끝나기 전에 헤더가 사라질 수 있다.
@@ -124,7 +145,7 @@ export default function PlaygroundHeader({ language, onLanguage }: { language: s
   return (
     <>
       <Masthead role="region" aria-label="예시 누리집 안내" text="이 누리집은 KRDS React 컴포넌트로 만든 예시 누리집입니다." />
-      <Header className="sample">
+      <Header ref={header} className="sample">
         <Header.Container>
           <Header.Utilities>
             <Header.Utility className="pg-home">
@@ -176,7 +197,7 @@ export default function PlaygroundHeader({ language, onLanguage }: { language: s
                 }
               }}
             >
-              <Resize ref={resize} buttonText="화면 크기" resetText="기본 크기로" />
+              <Resize ref={resize} labels={{ sm: '작게', md: '보통', lg: '조금 크게', xlg: '크게', xxlg: '가장 크게' }} />
             </Header.Utility>
           </Header.Utilities>
           <div className="header-branding">
@@ -192,6 +213,9 @@ export default function PlaygroundHeader({ language, onLanguage }: { language: s
           </div>
         </Header.Container>
         <Header.MainMenu
+          mobileTriggerProps={{ 'aria-expanded': mobileOpen }}
+          onMobileMenuOpen={openMobileMenu}
+          onMobileMenuClose={closeMobileMenu}
           desktop={{
             items: [
               { type: 'link', ...guide },
@@ -216,7 +240,10 @@ export default function PlaygroundHeader({ language, onLanguage }: { language: s
                     }
                   ]
                 },
-                { label: '컴포넌트', panels: groups }
+                {
+                  label: '컴포넌트',
+                  panels: [{ label: '컴포넌트', items: groups.map(group => ({ type: 'depth3', ...group })) }]
+                }
               ]
             }
           }}

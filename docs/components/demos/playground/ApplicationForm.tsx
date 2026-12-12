@@ -48,7 +48,7 @@ export default function ApplicationForm() {
       <h3>민원 신청서</h3>
       <p className="pg-hint">가상의 이름과 예시 파일로 연습하세요. 필수 항목을 비우면 첫 번째 오류로 이동합니다.</p>
       <form className="pg-stack" noValidate onSubmit={submit} onReset={reset}>
-        <div>
+        <div className="form-group">
           <TextInput
             id="pg-name"
             label="이름 (필수)"
@@ -61,7 +61,7 @@ export default function ApplicationForm() {
             aria-describedby={errors.name ? 'pg-name-error' : undefined}
           />
           {errors.name && (
-            <p id="pg-name-error" className="pg-error">
+            <p id="pg-name-error" className="form-hint-invalid">
               {errors.name}
             </p>
           )}
@@ -74,8 +74,9 @@ export default function ApplicationForm() {
           value={form.phone}
           onChange={phone => setForm({ ...form, phone })}
         />
-        <div>
+        <div className="form-group">
           <Select
+            size="medium"
             id="pg-type"
             label="신청 유형 (필수)"
             required
@@ -92,12 +93,12 @@ export default function ApplicationForm() {
             ]}
           />
           {errors.type && (
-            <p id="pg-type-error" className="pg-error">
+            <p id="pg-type-error" className="form-hint-invalid">
               {errors.type}
             </p>
           )}
         </div>
-        <DateInput key={resetKey} label="희망 처리일" />
+        <DateInput size="medium" key={resetKey} label="희망 처리일" />
         <Textarea
           label="신청 내용"
           placeholder="예시 내용을 입력하세요"
@@ -134,8 +135,8 @@ export default function ApplicationForm() {
           )}
           {files.length === 3 && <p role="status">파일을 추가하려면 먼저 첨부한 파일을 삭제하세요.</p>}
         </FileUpload>
-        <ToggleSwitch label="처리 결과 알림 받기" checked={form.notify} onChange={notify => setForm({ ...form, notify })} />
-        <div>
+        <ToggleSwitch size="medium" label="처리 결과 알림 받기" checked={form.notify} onChange={notify => setForm({ ...form, notify })} />
+        <div className="form-group">
           <Checkbox
             id="pg-agree"
             required
@@ -146,7 +147,7 @@ export default function ApplicationForm() {
             aria-describedby={errors.agree ? 'pg-agree-error' : undefined}
           />
           {errors.agree && (
-            <p id="pg-agree-error" className="pg-error">
+            <p id="pg-agree-error" className="form-hint-invalid">
               {errors.agree}
             </p>
           )}
@@ -168,7 +169,9 @@ export default function ApplicationForm() {
           </Modal.Body>
           <Modal.Footer>
             <Modal.Close asChild>
-              <Button type="button">닫기</Button>
+              <Button type="button" size="medium">
+                닫기
+              </Button>
             </Modal.Close>
           </Modal.Footer>
         </Modal.Content>

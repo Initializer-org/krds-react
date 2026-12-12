@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import {
   Accordion,
   Button,
@@ -15,12 +15,21 @@ import {
 const steps = [
   { title: '필수 항목 입력', description: '이름을 입력하고 신청 유형을 선택하세요. 예시에는 가상의 정보를 사용하세요.' },
   { title: '서류 첨부', description: '파일 선택을 누르거나 예시 파일을 끌어 놓으세요. 첨부한 파일은 삭제할 수 있습니다.' },
-  { title: '신청 내용 확인', description: '동의 항목을 체크하고 예시 신청하기를 누르세요. ‘다음으로’를 누르면 신청서로 이동합니다.' }
+  { title: '신청 내용 확인', description: '동의 항목을 체크하고 예시 신청하기를 누르세요. 아래 버튼을 누르면 신청서로 이동합니다.' }
 ]
 
 function Walkthrough() {
   const [step, setStep] = useState<number | null>(null)
   const start = useRef<HTMLButtonElement>(null)
+  const guide = useRef<HTMLDivElement>(null)
+  const lastStep = step === steps.length - 1
+  useEffect(() => {
+    const heading = guide.current?.querySelector<HTMLElement>('.coach-tit')
+    if (heading) {
+      heading.tabIndex = -1
+      heading.focus()
+    }
+  }, [step])
   const end = () => {
     setStep(null)
     start.current?.focus()
@@ -39,27 +48,36 @@ function Walkthrough() {
       </Button>
       {step !== null && (
         <div
+          ref={guide}
           className="pg-coach"
+          data-last={lastStep}
           onKeyDown={event => {
             if (event.key === 'Escape') end()
           }}
         >
           <h4 className="sr-only">신청서 작성 순서</h4>
           <CoachMark
-            {...steps[step]}
+            title={`${step + 1}단계 : ${steps[step].title}`}
+            description={steps[step].description}
             aria-live="polite"
             currentStep={step + 1}
             totalSteps={steps.length}
             onSkip={end}
             onPrevious={() => setStep(step - 1)}
-            onNext={() => {
-              if (step + 1 < steps.length) setStep(step + 1)
-              else {
+            onNext={() => !lastStep && setStep(step + 1)}
+          />
+          {lastStep && (
+            <Button
+              className="pg-coach-finish"
+              size="small"
+              onClick={() => {
                 setStep(null)
                 document.getElementById('pg-name')?.focus()
-              }
-            }}
-          />
+              }}
+            >
+              신청서 작성하기
+            </Button>
+          )}
         </div>
       )}
     </div>
@@ -81,9 +99,9 @@ function ApplicationHelp() {
         if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setOpen(false)
       }}
     >
-      <HelpPanelTrigger className="pg-help-trigger">신청서 도움말</HelpPanelTrigger>
+      <HelpPanelTrigger className="pg-help-trigger" aria-label="신청서 도움말" />
       <HelpPanelContent srOnlyTitle="신청서 작성 도움말">
-        <HelpPanelClose>닫기</HelpPanelClose>
+        <HelpPanelClose />
         <HelpSection
           title="작성 전 확인하세요"
           description="이름, 신청 유형, 개인정보 수집·이용 동의는 필수입니다. 실제 개인정보 대신 예시를 사용하세요."
@@ -110,17 +128,23 @@ function ApplicationHelp() {
 export default function Assistance() {
   return (
     <>
+      <h3 className="sr-only">신청서 도움말</h3>
       <div className="pg-row">
-        <Tooltip text="예시 화면에서는 본인 인증이나 실제 민원 신청을 진행하지 않습니다.">본인 인증 안내</Tooltip>
-        <ContextualHelp label="수령 방법" title="수령 방법 안내" alignment="center" position="bottom">
-          <p>예시 신청서에서 온라인, 우편, 방문 중 한 가지를 선택할 수 있습니다. 실제 서류는 발송되지 않습니다.</p>
-        </ContextualHelp>
+        <Tooltip className="krds-btn small text" text="예시 화면에서는 본인 인증이나 실제 민원 신청을 진행하지 않습니다.">
+          본인 인증 안내
+        </Tooltip>
+        <div className="pg-context">
+          수령 방법
+          <ContextualHelp title="수령 방법 안내" alignment="center" position="bottom">
+            <p>예시 신청서에서 온라인, 우편, 방문 중 한 가지를 선택할 수 있습니다. 실제 서류는 발송되지 않습니다.</p>
+          </ContextualHelp>
+        </div>
         <ApplicationHelp />
       </div>
       <Walkthrough />
       <div className="pg-section">
         <h3>자주 묻는 질문</h3>
-        <Accordion>
+        <Accordion allowMultiple={false}>
           <Accordion.Item value="demo">
             <Accordion.Header aria-level={4}>실제 민원을 신청할 수 있나요?</Accordion.Header>
             <Accordion.Panel>체험용 화면입니다. 입력한 정보와 첨부 파일은 저장하거나 전송하지 않습니다.</Accordion.Panel>

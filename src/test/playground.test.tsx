@@ -43,19 +43,39 @@ test('단계와 페이지를 바꾸면 표시 내용도 갱신된다', async () 
   expect(screen.queryByText('주민등록표 등본 발급')).not.toBeInTheDocument()
 })
 
+test('큰 화면의 푸터 위에서 본문 처음으로 버튼을 클릭할 수 있다', async () => {
+  await page.viewport(1920, 1080)
+  render(<Playground />)
+  window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' })
+  expect(window.scrollY).toBeGreaterThan(0)
+  await page.getByRole('button', { name: '본문 처음으로' }).click()
+  await expect.poll(() => window.scrollY, { timeout: 3000 }).toBe(0)
+  expect(screen.getByRole('main')).toHaveFocus()
+})
+
 test('모바일 전체메뉴를 열고 닫을 수 있다', async () => {
   await page.viewport(390, 844)
   render(<Playground />)
   expect(screen.getByRole('navigation', { name: '이 페이지의 구성' })).toBeVisible()
   await expectNoA11yViolations()
-  await page.getByRole('button', { name: '전체메뉴', exact: true }).click()
+  const trigger = screen.getByRole('button', { name: '전체메뉴' })
+  expect(trigger).toHaveAttribute('aria-expanded', 'false')
+  await userEvent.click(trigger)
+  await expect.poll(() => trigger.getAttribute('aria-expanded')).toBe('true')
   const menu = within(document.getElementById('mobile-nav')!)
   expect(await menu.findByRole('link', { name: '설치와 사용법' })).toHaveAttribute('href', '/guide/getting-started')
   const npm = menu.getByRole('link', { name: 'npm 패키지' })
   expect(npm).toHaveAttribute('href', 'https://www.npmjs.com/package/@krds.ui/react')
   expect(npm.getBoundingClientRect().bottom).toBeLessThanOrEqual(844)
+  expect(menu.queryByRole('link', { name: /공식 배너/ })).toBeNull()
+  const category = menu.getByRole('link', { name: '아이덴티티' })
+  expect(category).toHaveAttribute('aria-expanded', 'false')
+  await userEvent.click(category)
+  await expect.poll(() => category.getAttribute('aria-expanded')).toBe('true')
+  expect(await menu.findByRole('link', { name: /공식 배너/ })).toHaveAttribute('href', '/components/masthead')
   await page.getByRole('button', { name: '전체메뉴 닫기', exact: true }).click()
   await expect.poll(() => screen.queryByRole('button', { name: '전체메뉴 닫기' })).toBeNull()
+  expect(trigger).toHaveAttribute('aria-expanded', 'false')
 })
 
 test.each([1920, 1440, 1024, 768, 390, 320])('화면 너비 %ipx에서 로고 이름과 본문이 잘리지 않는다', async width => {
@@ -73,6 +93,24 @@ test.each([1920, 1440, 1024, 768, 390, 320])('화면 너비 %ipx에서 로고 �
     expect(screen.getByText('이 페이지의 구성')).toBeVisible()
   }
   expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(width)
+  const footerName = container.querySelector('#krds-footer .f-logo span')!
+  expect(footerName).toHaveTextContent('KRDS React')
+  expect(footerName.getBoundingClientRect().width).toBeGreaterThan(50)
+  const table = container.querySelector('.pg-table')!
+  expect(table.querySelector('table')!.clientWidth).toBeLessThanOrEqual(table.clientWidth)
+  for (const cell of table.querySelectorAll('tbody td')) expect(cell.scrollWidth).toBeLessThanOrEqual(cell.clientWidth)
+  const cards = container.querySelectorAll('.pg-services .structured-item')
+  expect(cards).toHaveLength(2)
+  expect(cards[0].getBoundingClientRect().top === cards[1].getBoundingClientRect().top).toBe(width >= 768)
+  for (const card of cards) {
+    expect(card.querySelector('.c-text')!.clientWidth).toBeGreaterThan(card.clientWidth / 2)
+    const lines = card.querySelectorAll('.c-tit .span, .c-txt')
+    expect(lines).toHaveLength(2)
+    for (const line of lines) {
+      expect(line.scrollHeight).toBeLessThanOrEqual(line.clientHeight + 1)
+      expect(line.scrollWidth).toBeLessThanOrEqual(line.clientWidth + 1)
+    }
+  }
 })
 test('데스크톱 시작하기는 설치 가이드로 바로 연결되고 컴포넌트는 분류별로 열린다', async () => {
   await page.viewport(1920, 1080)
@@ -138,11 +176,11 @@ test('언어와 안내 슬라이드를 전환하고, 문서를 벗어나면 배�
   expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Component playground')
   await page.getByRole('button', { name: '다음 안내' }).click()
   expect(screen.getByRole('link', { name: '피드백 체험하기' })).toHaveAttribute('href', '#pg-feedback')
-  await page.getByRole('button', { name: '화면 크기' }).click()
+  await page.getByRole('button', { name: '화면크기' }).click()
   await page.getByRole('button', { name: '조금 크게' }).click()
   expect(document.body.style.zoom).toBe('1.1')
   await userEvent.keyboard('{Escape}')
-  expect(screen.getByRole('button', { name: '화면 크기' })).toHaveAttribute('aria-expanded', 'false')
+  expect(screen.getByRole('button', { name: '화면크기' })).toHaveAttribute('aria-expanded', 'false')
   unmount()
   expect(document.body.style.zoom).toBe(original)
 })
@@ -163,15 +201,19 @@ test('도움 패널에서 Esc로 돌아오고 따라하기를 마치면 이름 �
   const trigger = screen.getByRole('button', { name: '신청서 도움말' })
   await userEvent.click(trigger)
   await expect.element(page.getByText('작성 전 확인하세요')).toBeVisible()
-  await expect.poll(() => screen.getByRole('button', { name: '도움말 닫기' }) === document.activeElement).toBe(true)
+  await expect.poll(() => screen.getByRole('button', { name: '도움말 접어두기' }) === document.activeElement).toBe(true)
   await userEvent.keyboard('{Escape}')
   expect(trigger).toHaveFocus()
   expect(trigger).toHaveAttribute('aria-expanded', 'false')
   await page.getByRole('button', { name: '따라하기 시작' }).click()
-  for (const title of ['필수 항목 입력', '서류 첨부', '신청 내용 확인']) {
-    expect(screen.getByRole('heading', { name: title })).toBeVisible()
-    await page.getByRole('button', { name: '다음으로', exact: true }).click()
+  for (const [index, title] of ['필수 항목 입력', '서류 첨부', '신청 내용 확인'].entries()) {
+    const heading = screen.getByRole('heading', { name: `${index + 1}단계 : ${title}` })
+    expect(heading).toBeVisible()
+    await expect.poll(() => document.activeElement === heading).toBe(true)
+    if (index < 2) await page.getByRole('button', { name: '다음으로', exact: true }).click()
   }
+  expect(screen.queryByRole('button', { name: '다음으로' })).toBeNull()
+  await page.getByRole('button', { name: '신청서 작성하기', exact: true }).click()
   expect(screen.getByLabelText('이름 (필수)')).toHaveFocus()
 })
 
@@ -193,8 +235,8 @@ test('지운 조건을 복원하고 처리 결과 조회가 끝나면 내역으�
 test('작은 화면을 가장 크게 확대해도 로고와 메뉴를 함께 사용할 수 있다', async () => {
   await page.viewport(320, 720)
   const { unmount } = render(<Playground />)
-  await page.getByRole('button', { name: '화면 크기' }).click()
-  await page.getByRole('button', { name: '가장크게' }).click()
+  await page.getByRole('button', { name: '화면크기' }).click()
+  await page.getByRole('button', { name: '가장 크게' }).click()
   await userEvent.keyboard('{Escape}')
   const logo = screen.getByRole('link', { name: /^KRDS React$/ }).getBoundingClientRect()
   const search = screen.getByRole('button', { name: '컴포넌트 찾기' }).getBoundingClientRect()

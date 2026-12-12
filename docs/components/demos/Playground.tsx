@@ -14,6 +14,7 @@ import {
   StructuredListItem,
   StructuredListTitle,
   Tab,
+  TabContent,
   TabList,
   TabPanel,
   TabTrigger,
@@ -85,32 +86,34 @@ export default function Playground() {
               <h2 className="sec-tit" id="pg-content-title">
                 레이아웃 및 표현
               </h2>
-              <Tab defaultValue="overview">
+              <Tab defaultValue="overview" size="normal">
                 <TabList>
                   <TabTrigger value="overview">서비스 개요</TabTrigger>
                   <TabTrigger value="process">이용 절차</TabTrigger>
                 </TabList>
-                <TabPanel value="overview">
-                  <StructuredList className="pg-services">
-                    {examples.map(example => (
-                      <StructuredListItem key={example.href}>
-                        <StructuredListBody>
-                          <StructuredListContent href={example.href}>
-                            <StructuredListTitle>{example.title}</StructuredListTitle>
-                            <StructuredListDescription>{example.description}</StructuredListDescription>
-                          </StructuredListContent>
-                        </StructuredListBody>
-                      </StructuredListItem>
-                    ))}
-                  </StructuredList>
-                </TabPanel>
-                <TabPanel value="process">
-                  <TextList type="ordered">
-                    <li>신청 내용을 입력합니다.</li>
-                    <li>입력 오류를 확인하고 수정합니다.</li>
-                    <li>확인 모달에서 예시 신청 결과를 확인합니다.</li>
-                  </TextList>
-                </TabPanel>
+                <TabContent>
+                  <TabPanel value="overview">
+                    <StructuredList className="pg-services">
+                      {examples.map(example => (
+                        <StructuredListItem key={example.href}>
+                          <StructuredListBody>
+                            <StructuredListContent href={example.href}>
+                              <StructuredListTitle>{example.title}</StructuredListTitle>
+                              <StructuredListDescription>{example.description}</StructuredListDescription>
+                            </StructuredListContent>
+                          </StructuredListBody>
+                        </StructuredListItem>
+                      ))}
+                    </StructuredList>
+                  </TabPanel>
+                  <TabPanel value="process">
+                    <TextList type="ordered">
+                      <li>신청 내용을 입력합니다.</li>
+                      <li>입력 오류를 확인하고 수정합니다.</li>
+                      <li>확인 모달에서 예시 신청 결과를 확인합니다.</li>
+                    </TextList>
+                  </TabPanel>
+                </TabContent>
               </Tab>
               <Disclosure buttonText="체험을 마친 뒤에는" className="pg-section">
                 <TextList type="dash">
@@ -137,7 +140,7 @@ export default function Playground() {
                   <Table.Tbody>
                     {records.slice((page - 1) * pageSize, page * pageSize).map(([title, date, status]) => (
                       <Table.Tr key={title}>
-                        <Table.Td>{title}</Table.Td>
+                        <Table.Th scope="row">{title}</Table.Th>
                         <Table.Td>{date}</Table.Td>
                         <Table.Td>
                           <Badge variant="light" color={status === '완료' ? 'success' : status === '접수' ? 'gray' : 'information'}>
@@ -174,9 +177,10 @@ export default function Playground() {
                 </a>
                 <Button
                   className="pg-top"
+                  size="medium"
                   variant="tertiary"
                   onClick={() => {
-                    document.getElementById('container')?.focus()
+                    document.getElementById('container')?.focus({ preventScroll: true })
                     window.scrollTo({ top: 0, behavior: 'smooth' })
                   }}
                 >
@@ -189,15 +193,18 @@ export default function Playground() {
         </div>
       </main>
       <Footer
-        logo={{ src: '/logo.svg', alt: 'KRDS React', width: 40, height: 40 }}
+        logo={{ alt: 'KRDS React' }}
         address="Initializer Team · @krds.ui/react · ISC 라이선스"
         links={[
-          { text: 'GitHub', href: 'https://github.com/Initializer-org/krds-react' },
-          { text: 'npm 패키지', href: npmUrl }
+          { text: 'GitHub', href: 'https://github.com/Initializer-org/krds-react', target: '_blank' },
+          { text: 'npm 패키지', href: npmUrl, target: '_blank' }
         ]}
         bottomLinks={[
           { text: 'KRDS React 문서', href: '/' },
-          { text: '시작하기', href: '/guide/getting-started' }
+          { text: '시작하기', href: '/guide/getting-started' },
+          { text: '변경 기록', href: 'https://github.com/Initializer-org/krds-react/blob/main/CHANGELOG.md' },
+          { text: '라이선스', href: 'https://github.com/Initializer-org/krds-react/blob/main/LICENSE' },
+          { text: 'KRDS 공식 누리집', href: 'https://www.krds.go.kr/html/site/index.html' }
         ]}
         copyright="© 2026 Initializer Team."
         identifierText="이 누리집은 KRDS React 예시 누리집입니다."
