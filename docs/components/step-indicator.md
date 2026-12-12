@@ -1,12 +1,18 @@
 # 단계 표시기 Step indicator
 
-단계 표시기는 서비스 이용을 위해 사용자가 거쳐야 하는 일련의 단계를 시각화하여 표현한 것으로 진행 상태에 대한 피드백을 사용자에게 전달한다.
+`StepIndicator`에 `steps`로 신청 순서를 전달하고 `currentStep`으로 현재 진행 위치를 표시합니다.
 
 ## 기본
+
+`steps`의 각 항목에 `step`으로 단계 번호 문구를, `title`로 ‘서류 검토’ 같은 작업 이름을 지정합니다.
 
 <div class="demo vp-raw"><ReactDemo name="StepIndicator" /></div>
 
 <<< ./demos/StepIndicator.tsx
+
+## 입력 오류가 있어도 다음 단계로 옮겨야 하나요? {#usage-tip}
+
+현재 단계에서 오류를 고칠 수 있게 하고 검증에 성공한 뒤에만 진행 위치를 바꾸세요. 처리 중에는 [스피너](/components/spinner)로 대기 상태를 알려 줍니다.
 
 ## API
 

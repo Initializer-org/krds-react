@@ -3,6 +3,7 @@ import { resolve } from 'node:path'
 import { defineConfig, postcssIsolateStyles } from 'vitepress'
 import type { HeadConfig, MarkdownRenderer } from 'vitepress'
 import { componentGroups, krdsGuides } from './component-groups.ts'
+import { cursorRule, writeAiFiles } from './llms.ts'
 import { pageDescription } from './pages.ts'
 import { documentationHead, documentationTitle } from './seo.ts'
 
@@ -34,7 +35,7 @@ const docTabs = (md: MarkdownRenderer) => {
   })
 }
 
-/** 컴포넌트 문서의 설명 문단(KRDS 가이드 문장) 아래에 KRDS 공식 가이드 링크 칩을 넣는다 (component-groups.ts의 krdsGuides) */
+/** 컴포넌트 문서의 설명 문단 아래에 KRDS 공식 가이드 링크 칩을 넣는다 (component-groups.ts의 krdsGuides) */
 const krdsGuideLink = (md: MarkdownRenderer) => {
   md.core.ruler.push('krds-guide-link', state => {
     const guide = krdsGuides[/^components\/(.+)\.md$/.exec(state.env.relativePath ?? '')?.[1] ?? '']
@@ -62,6 +63,7 @@ export default defineConfig({
   title: 'KRDS React',
   description: siteDescription,
   cleanUrls: true,
+  srcExclude: ['public/**'],
   markdown: {
     config: md => {
       krdsGuideLink(md)
@@ -141,6 +143,9 @@ export default defineConfig({
       .filter(file => /\/PretendardGOV-[\w.-]+\.woff2$/.test(file))
       .map((href): HeadConfig => ['link', { rel: 'preload', href, as: 'font', type: 'font/woff2', crossorigin: '' }])
   },
+  async buildEnd(siteConfig) {
+    await writeAiFiles(siteConfig.srcDir, siteConfig.outDir, siteUrl)
+  },
   themeConfig: {
     logo: { light: '/logo.svg', dark: '/logo-dark.svg', alt: '' },
     // 새 창으로 여는 본문 링크에 ↗ 표시 (예제 영역 .vp-raw는 격리돼 붙지 않음)
@@ -158,6 +163,8 @@ export default defineConfig({
         text: '가이드',
         items: [
           { text: '시작하기', link: '/guide/getting-started' },
+          { text: '민원 신청서 만들기', link: '/guide/application' },
+          { text: 'AI로 개발하기', link: '/guide/ai' },
           { text: '자주 묻는 질문', link: '/guide/faq' },
           { text: '컴포넌트 목록', link: '/components/' }
         ]
@@ -215,6 +222,26 @@ export default defineConfig({
     }
   },
   vite: {
+    plugins: [
+      {
+        // 개발 서버용 AI 지침 파일: Cursor 규칙 파일은 빌드 때만 만들어지므로 여기서 만들어 보내고,
+        // public의 .md는 charset 없이 나가 브라우저에서 한글이 깨지므로 UTF-8을 명시한다 (GitHub Pages는 charset을 붙여 줌)
+        name: 'krds-ai-files',
+        configureServer(server) {
+          const docsDir = resolve(import.meta.dirname, '..')
+          const files: Record<string, () => string> = {
+            '/ai/guidelines.md': () => readFileSync(resolve(docsDir, 'public/ai/guidelines.md'), 'utf-8'),
+            '/ai/krds-react.mdc': () => cursorRule(docsDir)
+          }
+          server.middlewares.use((request, response, next) => {
+            const file = files[request.url?.split('?')[0] ?? '']
+            if (!file) return next()
+            response.setHeader('Content-Type', 'text/markdown; charset=utf-8')
+            response.end(file())
+          })
+        }
+      }
+    ],
     resolve: {
       alias: [
         // 예제 코드를 그대로 복사해 쓸 수 있도록 패키지 이름으로 import하고, 빌드는 소스를 사용
