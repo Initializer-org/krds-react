@@ -1,5 +1,22 @@
 # Changelog
 
+## [0.1.3](https://github.com/Initializer-org/krds-react/compare/@krds.ui/react-v0.1.2...@krds.ui/react-v0.1.3) (2026-12-12)
+
+
+### Bug Fixes
+
+* 언어 메뉴 ID 중복을 해결하고 React 문서 답변 링크와 예제 검증 개선 ([#33](https://github.com/Initializer-org/krds-react/issues/33)) ([905784c](https://github.com/Initializer-org/krds-react/commit/905784c324f7ba56cc1bcd426e5147eebf24ff2b))
+
+
+### Documentation
+
+* React 컴포넌트 사용 가이드와 AI 문서 개선 ([#28](https://github.com/Initializer-org/krds-react/issues/28)) ([fe6f43b](https://github.com/Initializer-org/krds-react/commit/fe6f43bedf7ee896b5f861e0065121d15cc979d6))
+* React 플레이그라운드 탐색과 민원 신청 예제 개선 ([05d865a](https://github.com/Initializer-org/krds-react/commit/05d865af35ec820be4ee2a601ce4aed3fc27e8b0))
+* React 플레이그라운드 화면과 모바일 메뉴 동작 통일 ([cec462c](https://github.com/Initializer-org/krds-react/commit/cec462c46975e553ebf201f23dbf1f99146878b6))
+* 공식 가이드 링크의 KRDS 아이콘 경로 수정 ([#30](https://github.com/Initializer-org/krds-react/issues/30)) ([e09ccff](https://github.com/Initializer-org/krds-react/commit/e09ccff5a91a415559936d8192ee6c9ae9ae6bfc))
+* 컴포넌트 응용 예제 29개와 API 타입을 추가하고 답변 링크 개선 ([#32](https://github.com/Initializer-org/krds-react/issues/32)) ([79e3d62](https://github.com/Initializer-org/krds-react/commit/79e3d626a68c980d86abe888faa5958eb34eab1c))
+* 컴포넌트별 구현 질문과 API 설명 보강 및 실습 가이드 추가 ([#31](https://github.com/Initializer-org/krds-react/issues/31)) ([4882505](https://github.com/Initializer-org/krds-react/commit/48825053a44bf47de7f032353fe9615b53959aad))
+
 ## [0.1.2](https://github.com/Initializer-org/krds-react/compare/@krds.ui/react-v0.1.1...@krds.ui/react-v0.1.2) (2026-11-16)
 
 
