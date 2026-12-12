@@ -132,6 +132,9 @@ for (const file of files) {
   }
 }
 assert.deepEqual([...sitemap].sort(), indexed.sort(), 'sitemap과 색인 대상 HTML이 다름')
+for (const file of globSync('assets/**/*.css', { cwd: dist })) {
+  assert(!read(file).includes('@krds-assets/'), `${file}: 문서 아이콘 경로가 빌드 결과에 남음`)
+}
 const button = read('components/button.html')
 assert(/id="doc-panel-api"/.test(button) && /<table\b/.test(button), 'API 표가 정적 HTML에 없음')
 const faq = read('guide/faq.html')

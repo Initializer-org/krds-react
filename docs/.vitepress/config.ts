@@ -247,6 +247,7 @@ export default defineConfig({
         // 예제 코드를 그대로 복사해 쓸 수 있도록 패키지 이름으로 import하고, 빌드는 소스를 사용
         { find: /^@krds\.ui\/react$/, replacement: resolve(root, 'src/index.ts') },
         { find: '@krds.ui/react/style', replacement: resolve(root, 'public/index.css') },
+        { find: '@krds-assets', replacement: resolve(root, 'public') },
         { find: '@', replacement: resolve(root, 'src') }
       ]
     },
