@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.5](https://github.com/Initializer-org/krds-react/compare/@krds.ui/react-v0.1.4...@krds.ui/react-v0.1.5) (2026-12-28)
+
+
+### Chores
+
+* **deps-dev:** parse5와 semver 취약 버전을 교체해 보안 감사 실패 해결 ([#45](https://github.com/Initializer-org/krds-react/issues/45)) ([11636f7](https://github.com/Initializer-org/krds-react/commit/11636f7d6be07dccde43bc83cba9f1b360476c3a))
+* **deps-dev:** React 개발 의존성 8개 업데이트 통합 ([#47](https://github.com/Initializer-org/krds-react/issues/47)) ([a603427](https://github.com/Initializer-org/krds-react/commit/a60342782b221e08c7255a1291962cd212d5092d))
+
 ## [0.1.4](https://github.com/Initializer-org/krds-react/compare/@krds.ui/react-v0.1.3...@krds.ui/react-v0.1.4) (2026-12-12)
 
 
