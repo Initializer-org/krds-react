@@ -4,3 +4,5 @@ allowBuilds:
 overrides:
   # GHSA-cf2h-pxjq-68xw, GHSA-c859-jr93-m5j4: API Extractor의 취약한 glob 패턴 처리 버전 교체
   'minimatch@>=10 <11.0.8': ^11.0.8
+  # GHSA-rfgr-cjwv-66j6(semver): api-extractor 계열이 ~7.7.4로 묶어 두어 상위 업데이트로는 풀리지 않는다
+  'semver@>=7 <7.8.6': ^7.8.6
