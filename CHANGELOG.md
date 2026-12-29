@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.5](https://github.com/Initializer-org/krds-react/compare/@krds.ui/react-v0.1.4...@krds.ui/react-v0.1.5) (2026-12-29)
+
+
+### Bug Fixes
+
+* 도움말·따라하기 패널의 초점 이동과 패널별 펼침 상태 수정 ([#49](https://github.com/Initializer-org/krds-react/issues/49)) ([2af21d3](https://github.com/Initializer-org/krds-react/commit/2af21d3a88f6743382bad7e0425fe015317ebe24))
+
 ## [0.1.4](https://github.com/Initializer-org/krds-react/compare/@krds.ui/react-v0.1.3...@krds.ui/react-v0.1.4) (2026-12-12)
 
 
