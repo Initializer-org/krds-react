@@ -1,9 +1,10 @@
+import { usePanelFocus } from '@/hooks/use-panel-focus'
 import Button from '@/components/Button'
 import { Disclosure } from '@/components/Disclosure'
 import { TextList, TextListItem } from '@/components/TextList'
 import { useUncontrolled } from '@/hooks/use-uncontrolled'
 import { classNames } from '@/utils'
-import React, { createContext, forwardRef, useCallback, useContext, useEffect, useId, useMemo, useRef } from 'react'
+import React, { createContext, forwardRef, useCallback, useContext, useId, useMemo, useRef } from 'react'
 import {
   HelpLinkListProps,
   HelpPanelCloseProps,
@@ -33,10 +34,10 @@ const HelpPanel = forwardRef<HTMLDivElement, HelpPanelProps>(
       onChange: onOpenChange
     })
 
-    const helpPanelRef = useRef<HTMLDivElement | null>(null)
     const lastFocusedElementRef = useRef<HTMLElement | null>(null)
-    const previousIsOpenRef = useRef<boolean>(Boolean(openState))
-    const panelId = useId()
+    const helpPanelRef = usePanelFocus(openState, lastFocusedElementRef)
+    const generatedId = useId()
+    const panelId = props.id ?? generatedId
 
     const childArray = React.Children.toArray(children)
     const triggerElements: React.ReactNode[] = []
@@ -71,33 +72,6 @@ const HelpPanel = forwardRef<HTMLDivElement, HelpPanelProps>(
     const close = useCallback(() => setOpen(false), [setOpen])
     const toggle = useCallback(() => setOpen(!openState), [openState, setOpen])
 
-    useEffect(() => {
-      const helpPanel = helpPanelRef.current
-      if (!helpPanel) {
-        return
-      }
-
-      const nextIsOpen = Boolean(openState)
-
-      if (nextIsOpen && !previousIsOpenRef.current) {
-        if (!lastFocusedElementRef.current) {
-          lastFocusedElementRef.current = document.activeElement as HTMLElement | null
-        }
-
-        const focusableElements = helpPanel.querySelectorAll('a, button, [tabindex="0"], input, textarea, select')
-        if (focusableElements.length > 0) {
-          ;(focusableElements[0] as HTMLElement).focus()
-        }
-      }
-
-      if (!nextIsOpen && previousIsOpenRef.current) {
-        lastFocusedElementRef.current?.focus?.()
-        lastFocusedElementRef.current = null
-      }
-
-      previousIsOpenRef.current = nextIsOpen
-    }, [openState])
-
     const handleKeyDown = (event: React.KeyboardEvent) => {
       if (event.key === 'Escape') {
         close()
@@ -117,7 +91,7 @@ const HelpPanel = forwardRef<HTMLDivElement, HelpPanelProps>(
       [openState, open, close, toggle, setOpen, panelId]
     )
 
-    const helpPanelClasses = classNames('krds-help-panel', className, contextValue.isOpen && 'expand')
+    const helpPanelClasses = classNames('krds-help-panel', className, openState && 'expand')
 
     return (
       <HelpPanelContext.Provider value={contextValue}>
