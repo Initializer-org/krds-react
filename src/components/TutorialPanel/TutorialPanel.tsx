@@ -1,6 +1,19 @@
+import { usePanelFocus } from '@/hooks/use-panel-focus'
 import { useUncontrolled } from '@/hooks/use-uncontrolled'
 import { classNames } from '@/utils'
-import { createContext, forwardRef, HTMLAttributes, useCallback, useContext, useEffect, useRef } from 'react'
+import {
+  createContext,
+  forwardRef,
+  HTMLAttributes,
+  useCallback,
+  useContext,
+  useEffect,
+  useRef,
+  useId,
+  useState,
+  useImperativeHandle,
+  type MutableRefObject
+} from 'react'
 import Button from '../Button/Button'
 import { Disclosure } from '../Disclosure'
 import { Tab, TabContent, TabList, TabPanel, TabTrigger } from '../Tab'
@@ -15,7 +28,15 @@ import {
   TutorialPanelTutorialContentProps
 } from './TutorialPanel.types'
 
-const TutorialPanelContext = createContext<TutorialPanelContextValue | null>(null)
+interface PanelContext extends TutorialPanelContextValue {
+  panelId: string
+  setContainerId: (id: string | undefined) => void
+  triggerRef: MutableRefObject<HTMLButtonElement | null>
+  panelRef: MutableRefObject<HTMLDivElement | null>
+  closeRef: MutableRefObject<HTMLButtonElement | null>
+}
+
+const TutorialPanelContext = createContext<PanelContext | null>(null)
 
 const useTutorialPanelContext = () => {
   const context = useContext(TutorialPanelContext)
@@ -49,10 +70,12 @@ const TutorialPanelRoot = forwardRef<HTMLDivElement, TutorialPanelRootProps>(
       finalValue: 'help' as 'help' | 'tutorial'
     })
 
-    const helpWrapRef = useRef<HTMLDivElement>(null)
-    const expandButtonRef = useRef<HTMLButtonElement>(null)
-    const collapseButtonRef = useRef<HTMLButtonElement>(null)
-    const lastFocusedButtonRef = useRef<HTMLElement | null>(null)
+    const lastFocusedElementRef = useRef<HTMLElement | null>(null)
+    const panelRef = usePanelFocus(internalIsOpen, lastFocusedElementRef)
+    const generatedId = useId()
+    const [containerId, setContainerId] = useState<string>()
+    const expandButtonRef = useRef<HTMLButtonElement | null>(null)
+    const collapseButtonRef = useRef<HTMLButtonElement | null>(null)
     const intersectionObserverRef = useRef<IntersectionObserver | null>(null)
 
     const getWindowSize = useCallback(() => {
@@ -66,7 +89,7 @@ const TutorialPanelRoot = forwardRef<HTMLDivElement, TutorialPanelRootProps>(
       const hiddenBannerPadding = headerHeight
 
       const expandButton = expandButtonRef.current
-      const expandBox = helpWrapRef.current
+      const expandBox = panelRef.current?.querySelector<HTMLElement>('.help-panel-wrap')
       const collapseButton = collapseButtonRef.current
 
       if (!expandButton || !expandBox || !collapseButton) return
@@ -91,7 +114,7 @@ const TutorialPanelRoot = forwardRef<HTMLDivElement, TutorialPanelRootProps>(
       } else {
         applyPadding(`${defaultPadding}px`)
       }
-    }, [getWindowSize])
+    }, [getWindowSize, panelRef])
 
     const observeMastHead = useCallback(() => {
       const topBanner = document.querySelector('#krds-masthead')
@@ -110,99 +133,55 @@ const TutorialPanelRoot = forwardRef<HTMLDivElement, TutorialPanelRootProps>(
       intersectionObserverRef.current.observe(topBanner)
     }, [setupPadding])
 
-    const handleToggle = useCallback(
-      (newIsOpen: boolean) => {
-        const helpWrap = helpWrapRef.current
-        const innerContainer = document.querySelector('#container > .inner')
-
-        if (newIsOpen) {
-          if (getWindowSize() === 'mob') {
-            document.body.classList.add('scroll-no')
-          }
-
-          if (helpWrap) {
-            helpWrap.setAttribute('tabindex', '0')
-            setTimeout(() => {
-              helpWrap.focus()
-            }, 50)
-          }
-
-          const expandButtons = document.querySelectorAll('.btn-help-exec')
-          expandButtons.forEach(btn => {
-            btn.setAttribute('aria-expanded', 'true')
-          })
-
-          if (innerContainer?.classList.contains('help-panel-flexible')) {
-            innerContainer.classList.add('help-panel-expanded')
-          }
-        } else {
-          if (getWindowSize() === 'mob') {
-            document.body.classList.remove('scroll-no')
-          }
-
-          if (helpWrap) {
-            helpWrap.removeAttribute('tabindex')
-          }
-
-          if (lastFocusedButtonRef.current) {
-            lastFocusedButtonRef.current.focus()
-          } else {
-            expandButtonRef.current?.focus()
-          }
-
-          const expandButtons = document.querySelectorAll('.btn-help-exec')
-          expandButtons.forEach(btn => {
-            btn.setAttribute('aria-expanded', 'false')
-          })
-
-          if (innerContainer?.classList.contains('help-panel-flexible')) {
-            innerContainer.classList.remove('help-panel-expanded')
-          }
-        }
-
-        setInternalIsOpen(newIsOpen)
-      },
-      [getWindowSize, setInternalIsOpen]
-    )
-
-    const contextValue: TutorialPanelContextValue = {
+    const contextValue: PanelContext = {
       isOpen: internalIsOpen,
-      onOpenChange: handleToggle,
+      onOpenChange: setInternalIsOpen,
+      panelId: containerId ?? generatedId,
+      setContainerId,
+      triggerRef: expandButtonRef,
+      closeRef: collapseButtonRef,
+      panelRef,
       activeTab: internalActiveTab,
       onTabChange: setInternalActiveTab
     }
 
     useEffect(() => {
-      setupPadding()
       observeMastHead()
 
+      let locked = false
       const handleResize = () => {
         setupPadding()
         if (getWindowSize() === 'mob' && internalIsOpen) {
-          document.body.classList.add('scroll-no')
-        } else {
+          if (!document.body.classList.contains('scroll-no')) {
+            document.body.classList.add('scroll-no')
+            locked = true
+          }
+        } else if (locked) {
           document.body.classList.remove('scroll-no')
+          locked = false
         }
       }
 
+      handleResize()
       window.addEventListener('resize', handleResize)
-
-      if (expandButtonRef.current) {
-        expandButtonRef.current.setAttribute('aria-expanded', internalIsOpen ? 'true' : 'false')
-      }
 
       return () => {
         window.removeEventListener('resize', handleResize)
         if (intersectionObserverRef.current) {
           intersectionObserverRef.current.disconnect()
         }
-        document.body.classList.remove('scroll-no')
+        if (locked) document.body.classList.remove('scroll-no')
       }
     }, [setupPadding, observeMastHead, internalIsOpen, getWindowSize])
 
     return (
       <TutorialPanelContext.Provider value={contextValue}>
-        <div id="container" ref={ref} className={classNames('inner help-panel-flexible', className)} {...props}>
+        <div
+          id="container"
+          ref={ref}
+          className={classNames('inner help-panel-flexible', internalIsOpen && 'help-panel-expanded', className)}
+          {...props}
+        >
           {children}
         </div>
       </TutorialPanelContext.Provider>
@@ -216,7 +195,8 @@ const TutorialPanelRoot = forwardRef<HTMLDivElement, TutorialPanelRootProps>(
  */
 const TutorialPanelTrigger = forwardRef<HTMLButtonElement, TutorialPanelTriggerProps>(
   ({ children = '도움말', className, onClick, ...props }, ref) => {
-    const { isOpen, onOpenChange } = useTutorialPanelContext()
+    const { isOpen, onOpenChange, triggerRef, panelId } = useTutorialPanelContext()
+    useImperativeHandle(ref, () => triggerRef.current!, [triggerRef])
 
     const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
       onOpenChange(!isOpen)
@@ -229,7 +209,8 @@ const TutorialPanelTrigger = forwardRef<HTMLButtonElement, TutorialPanelTriggerP
 
     return (
       <Button
-        ref={ref}
+        ref={triggerRef}
+        aria-controls={panelId}
         size="small"
         variant="tertiary"
         className={classNames('btn-help-panel expand btn-help-exec', className)}
@@ -248,10 +229,12 @@ const TutorialPanelTrigger = forwardRef<HTMLButtonElement, TutorialPanelTriggerP
  * KRDS TutorialPanel Container Component
  */
 const TutorialPanelContainer = forwardRef<HTMLDivElement, TutorialPanelContainerProps>(({ children, className, ...props }, ref) => {
-  const { isOpen } = useTutorialPanelContext()
+  const { isOpen, panelRef, panelId, setContainerId } = useTutorialPanelContext()
+  useImperativeHandle(ref, () => panelRef.current!, [panelRef])
+  useEffect(() => setContainerId(props.id), [props.id, setContainerId])
 
   return (
-    <div ref={ref} className={classNames('krds-help-panel', isOpen && 'expand', className)} {...props}>
+    <div ref={panelRef} id={panelId} className={classNames('krds-help-panel', isOpen && 'expand', className)} {...props}>
       <div className="help-panel-wrap">
         <div className="help-conts-area">{children}</div>
       </div>
@@ -443,7 +426,8 @@ const TutorialPanelTutorialContent = forwardRef<HTMLDivElement, TutorialPanelTut
  * @param children 버튼 내용
  */
 const TutorialPanelClose = forwardRef<HTMLButtonElement, TutorialPanelCloseProps>(({ children, className, onClick, ...props }, ref) => {
-  const { onOpenChange } = useTutorialPanelContext()
+  const { onOpenChange, closeRef } = useTutorialPanelContext()
+  useImperativeHandle(ref, () => closeRef.current!, [closeRef])
 
   const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
     onOpenChange(false)
@@ -456,7 +440,7 @@ const TutorialPanelClose = forwardRef<HTMLButtonElement, TutorialPanelCloseProps
 
   return (
     <Button
-      ref={ref}
+      ref={closeRef}
       size="small"
       variant="tertiary"
       className={classNames('btn-help-panel fold', className)}

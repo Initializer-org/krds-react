@@ -18,6 +18,7 @@ test('공개 HelpPanel 하위 컴포넌트로 패널을 구성하고 열기·닫
   await page.getByRole('button', { name: '작성 도움말' }).click()
   expect(trigger).toHaveAttribute('aria-expanded', 'true')
   await expect.element(page.getByRole('heading', { name: /신청 안내/ })).toBeVisible()
+  await expect.element(page.getByRole('button', { name: /접어두기/ })).toHaveFocus()
   await page.getByRole('button', { name: /접어두기/ }).click()
   expect(trigger).toHaveAttribute('aria-expanded', 'false')
   expect(trigger).toHaveFocus()
