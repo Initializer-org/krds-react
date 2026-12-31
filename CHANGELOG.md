@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.6](https://github.com/Initializer-org/krds-react/compare/@krds.ui/react-v0.1.5...@krds.ui/react-v0.1.6) (2026-12-31)
+
+
+### Documentation
+
+* 설치와 경로 탐색 예제, 컴포넌트 검색 및 AI 문서 개선 ([#51](https://github.com/Initializer-org/krds-react/issues/51)) ([f577bd1](https://github.com/Initializer-org/krds-react/commit/f577bd1ee6388684a48a616139d2a94940ead038))
+
 ## [0.1.5](https://github.com/Initializer-org/krds-react/compare/@krds.ui/react-v0.1.4...@krds.ui/react-v0.1.5) (2026-12-29)
 
 
