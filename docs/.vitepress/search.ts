@@ -7,8 +7,8 @@ import { loadApi } from './llms.ts'
 const aliases: Record<string, string[]> = {
   'date-input': ['날짜입력', '달력', '데이트피커', 'datepicker', 'dateinput'],
   'file-upload': ['파일업로드', '파일첨부', '첨부파일', 'fileupload'],
-  'range-slider': ['슬라이더', '범위슬라이더', 'rangeslider'],
-  breadcrumb: ['브레드크럼', '경로', '현재위치', 'breadcrumb'],
+  'side-navigation': ['사이드메뉴', '사이드바', 'sidebar', 'menu'],
+  breadcrumb: ['브레드크럼', '브레드', '크럼', '경로', '현재위치', 'breadcrumb'],
   pagination: ['페이징', '페이지이동', '페이지네이션'],
   table: ['테이블', '데이터표'],
   modal: ['팝업', '다이얼로그', 'dialog'],

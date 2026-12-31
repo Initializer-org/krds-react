@@ -1,6 +1,11 @@
+---
+title: 사이드 메뉴 Side Navigation 현재 경로 표시
+description: 'React SideNavigation에서 현재 URL에 맞춰 active와 current를 설정하세요. 사이드 메뉴의 선택 스타일과 aria-current를 함께 갱신하는 TSX 예제를 제공합니다.'
+---
+
 # 사이드 메뉴 Side navigation
 
-`SideNavigation` 안에 `SideNavigation.Title`과 `SideNavigation.Menu`를 배치해 한 업무의 하위 화면으로 이동할 수 있게 합니다.
+React 사이드 메뉴는 현재 경로를 각 링크의 `href`와 비교합니다. 일치하는 항목에는 `SideNavigation.Item`의 `active`와 `SideNavigation.Link`의 `current`를 함께 켜세요.
 
 ## 기본
 
@@ -12,7 +17,7 @@
 
 ## 경로에 맞춰 현재 메뉴 표시 {#example}
 
-라우터가 전달한 경로와 링크가 일치하면 선택 스타일과 `aria-current`를 함께 설정합니다. 예제의 현재 경로는 로그인 안내입니다.
+예제의 `path`는 `/guide/login`입니다. `/guide/multi-step`으로 바꾸면 ‘단계별 신청’만 선택됩니다. 검색 조건이나 해시가 붙는 화면에서는 경로 부분(`pathname`)만 비교하세요.
 
 <div class="demo vp-raw"><ReactDemo name="SideNavigationCurrent" /></div>
 
@@ -24,7 +29,7 @@
 
 ## React에서 현재 경로를 사이드 메뉴에 표시하려면? {#implementation}
 
-경로 비교 결과를 `SideNavigation.Item`의 `active`에 전달하고 해당 링크에 `aria-current="page"`를 지정합니다.
+같은 비교 결과를 `active`와 `current`에 전달합니다. `active`는 목록 항목에 선택 스타일을 적용하고 `current`는 링크에 `aria-current="page"`를 붙입니다. 메뉴 안에서 현재 링크가 하나인지 확인하세요.
 
 ## API
 
