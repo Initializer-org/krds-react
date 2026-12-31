@@ -60,6 +60,17 @@ try {
           { timeout: 3000 }
         )
       }
+      if (slug === 'components/breadcrumb') {
+        const path = page.getByRole('navigation', { name: '신청 안내 내 현재 위치' })
+        assert.equal(await path.getByRole('link').count(), 2)
+        const current = path.locator('[aria-current="page"]')
+        assert.equal(await current.innerText(), '단계별 신청')
+        assert.equal(await current.getAttribute('href'), null)
+      }
+      if (slug === 'components/side-navigation') {
+        const menu = page.getByRole('navigation', { name: '민원 실습 메뉴' })
+        assert.equal(await menu.locator('[aria-current="page"]').getAttribute('href'), '/guide/login')
+      }
     } catch (error) {
       failures.push(`${url} ${error.message}`)
     }
@@ -129,6 +140,11 @@ async function checkSearch(browser) {
     페이지네이션: 'pagination#',
     DatePicker: 'date-input#',
     달력: 'date-input#',
+    '브레드 크럼': 'breadcrumb#',
+    breadcrumb: 'breadcrumb#',
+    'side menu': 'side-navigation#',
+    'side navigation': 'side-navigation#',
+    사이드바: 'side-navigation#',
     '브레드크럼 ui': 'breadcrumb#',
     'React breadcrumb': 'breadcrumb#',
     closeOnEsc: 'modal#api-modal-prop-close-on-esc'

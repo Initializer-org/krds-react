@@ -7,7 +7,7 @@ export default function SideNavigationCurrent({ path = '/guide/login' }: { path?
     { href: '/guide/data-lookup', title: '신청 내역 조회' }
   ]
   return (
-    <SideNavigation>
+    <SideNavigation aria-label="민원 실습 메뉴">
       <SideNavigation.Title>민원 실습</SideNavigation.Title>
       <SideNavigation.Menu>
         {pages.map(({ href, title }) => {

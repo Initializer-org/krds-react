@@ -1,10 +1,15 @@
+---
+title: 브레드크럼 Breadcrumb 경로와 현재 페이지 표시
+description: 'React Breadcrumb의 items로 홈부터 현재 페이지까지 경로를 만드세요. 마지막 링크의 disabled 설정과 aria-current 동작을 TSX 예제로 확인하세요.'
+---
+
 # 브레드크럼 Breadcrumb
 
-React 브레드크럼 UI는 현재 페이지가 메뉴 구조의 어디에 있는지 보여 줍니다. `Breadcrumb`의 `items`에 홈부터 현재 페이지까지 순서대로 `text`와 `href`를 지정하세요.
+React 브레드크럼 UI는 `Breadcrumb`의 `items`에 홈부터 현재 페이지까지 순서대로 경로를 넣어 만듭니다. 마지막 항목에 `disabled: true`를 주면 이름만 남고 링크 이동은 막힙니다.
 
 ## 기본
 
-방문 기록 대신 사이트의 메뉴 구조에서 경로를 만듭니다. 페이지가 바뀌면 마지막 항목도 새 제목으로 갱신합니다.
+각 항목에 `text`와 `href`를 지정합니다. 아래 예제에서 홈은 클릭할 수 있고, 현재 페이지인 ‘민원 신청’은 텍스트로 표시됩니다.
 
 <div class="demo vp-raw"><ReactDemo name="Breadcrumb" /></div>
 
@@ -19,6 +24,10 @@ React 브레드크럼 UI는 현재 페이지가 메뉴 구조의 어디에 있�
 <div class="demo vp-raw"><ReactDemo name="BreadcrumbCurrent" /></div>
 
 <<< ./demos/BreadcrumbCurrent.tsx
+
+## 경로가 바뀌면 어떤 값을 갱신하나요? {#route-change}
+
+현재 경로에 해당하는 메뉴의 상위 항목을 찾아 `items`를 다시 만드세요. 예를 들어 ‘단계별 신청’에서 ‘신청 내역 조회’로 이동하면 마지막 항목의 `text`와 `href`를 함께 바꾸고 `disabled: true`를 유지합니다. 브라우저의 방문 순서가 달라도 같은 URL에는 같은 경로가 표시됩니다.
 
 ## 현재 페이지도 링크로 만들어야 하나요? {#usage-tip}
 

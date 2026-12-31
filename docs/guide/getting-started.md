@@ -1,17 +1,13 @@
 ---
-title: 설치와 시작하기
-description: '@krds.ui/react 설치, React 18.2 이상 요구사항, CSS import, Next.js App Router 연결 방법을 코드 예제로 안내합니다.'
+title: React 설치와 첫 폼 예제, Next.js 설정
+description: '@krds.ui/react를 설치하고 TextInput과 Button으로 첫 신청 폼을 만드세요. React 18.2 이상에서 스타일을 적용하는 위치와 Next.js App Router 설정을 설명합니다.'
 ---
 
 # KRDS React 설치와 시작하기
 
-KRDS React(`@krds.ui/react`)는 [KRDS(대한민국 정부 디자인 시스템)](https://www.krds.go.kr/html/site/index.html) 공식 React 패키지 [krds-react](https://www.npmjs.com/package/krds-react) 1.1.1(ISC)의 디자인과 컴포넌트 API를 기반으로, 접근성 오류와 React 18 Modal 문제를 수정하고 Next.js·TypeScript 연결을 보완한 라이브러리입니다. 구체적인 차이는 [공식 패키지에서 개선한 점](/#improvements)을 참고하세요.
-
-이 패키지는 **ESM 전용**이며 CommonJS `require()`는 지원하지 않습니다.
+`npm install @krds.ui/react`로 설치하고 앱 진입점에서 `@krds.ui/react/style`을 한 번 불러오세요. `TextInput`과 `Button`을 가져오면 이름 입력란과 신청 버튼을 만들 수 있습니다.
 
 ## 설치
-
-설치할 npm 패키지는 Initializer Team의 [`@krds.ui/react`](https://www.npmjs.com/package/@krds.ui/react)입니다. GitHub 저장소 이름 `Initializer-org/krds-react`와 구분해서 사용하세요. [원본과의 관계와 패키지 이름](/guide/faq#package-names)을 확인할 수 있습니다.
 
 ::: code-group
 
@@ -40,6 +36,8 @@ import '@krds.ui/react/style'
 TypeScript 6부터 기본으로 켜진 `noUncheckedSideEffectImports`에서도 오류가 나지 않도록 패키지에 빈 타입 선언이 들어 있습니다.
 
 ## 컴포넌트 import
+
+Vite 프로젝트라면 `src/App.tsx`에 아래 코드를 넣으세요. [이름 입력란](/components/input)과 [신청 버튼](/components/button)이 보이면 [로그인 폼](/guide/login)에서 제출 처리까지 확인할 수 있습니다.
 
 ```tsx
 import { Button, TextInput } from '@krds.ui/react'
@@ -107,6 +105,14 @@ krds-react CSS는 글꼴로 Pretendard GOV를 지정하지만 글꼴 파일은 �
 ## 서버 렌더링과 브라우저의 첫 화면이 다르면 어떻게 하나요? {#ssr-check}
 
 Next.js App Router에서 상태나 이벤트를 사용하는 파일 첫 줄에 `'use client'`를 넣고 해당 파일 안에서 핸들러를 만드세요. 첫 렌더에서는 서버와 같은 값을 사용하고 `localStorage`는 `useEffect`에서 읽습니다.
+
+## 패키지 정보 {#package-info}
+
+KRDS React(`@krds.ui/react`)는 [KRDS(대한민국 정부 디자인 시스템)](https://www.krds.go.kr/html/site/index.html) 공식 React 패키지 [krds-react](https://www.npmjs.com/package/krds-react) 1.1.1(ISC)의 디자인과 컴포넌트 API를 기반으로, 접근성 오류와 React 18 Modal 문제를 수정하고 Next.js·TypeScript 연결을 보완한 라이브러리입니다. 구체적인 차이는 [공식 패키지에서 개선한 점](/#improvements)을 참고하세요.
+
+이 패키지는 **ESM 전용**이며 CommonJS `require()`는 지원하지 않습니다.
+
+GitHub 저장소는 `Initializer-org/krds-react`입니다. 설치할 npm 패키지는 [`@krds.ui/react`](https://www.npmjs.com/package/@krds.ui/react)입니다. [패키지 이름 구분하기](/guide/faq#package-names)
 
 ## 실습 예제
 
